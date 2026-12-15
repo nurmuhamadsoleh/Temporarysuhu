@@ -112,6 +112,7 @@ async function attach(page, kind, role) {
     registrations: [],
     historyReads: 0,
   };
+  let signatureImage;
   await page.addInitScript(() => {
     window.qaCsp = [];
     document.addEventListener("securitypolicyviolation", (e) =>
@@ -173,13 +174,14 @@ async function attach(page, kind, role) {
     }
     if (u.pathname === "/api/temperatures/policy")
       return route.fulfill({ json: { success: true, data: policy } });
+    if (u.pathname.startsWith("/api/signatures/") && method === "GET")
+      return route.fulfill({ contentType: "image/png", body: signatureImage });
     if (u.pathname === "/api/signatures") {
+      signatureImage = request.postDataBuffer();
       state.uploads.push({
         key: request.headers()["idempotency-key"],
         mime: request.headers()["content-type"],
-        hash: createHash("sha256")
-          .update(request.postDataBuffer())
-          .digest("hex"),
+        hash: createHash("sha256").update(signatureImage).digest("hex"),
       });
       if (state.mode === "upload-network") return route.abort("failed");
       return route.fulfill({
@@ -563,6 +565,24 @@ try {
   await add.click();
   await add.click();
   await add.click();
+  const positiveMessage =
+    "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.";
+  for (let i = 1; i <= 7; i++) {
+    const field = page.getByLabel("Suhu Freezer " + i, { exact: true });
+    const card = page.locator(".temperature-input-card").filter({ has: field });
+    for (const text of ["0.1", "1", "23"]) {
+      await field.fill(text);
+      await card.getByText(positiveMessage, { exact: true }).waitFor();
+    }
+    await field.fill("0");
+    await card
+      .getByText(positiveMessage, { exact: true })
+      .waitFor({ state: "hidden" });
+    await card.getByText("HIGH TEMPERATURE", { exact: true }).waitFor();
+    assert.equal(await field.getAttribute("aria-invalid"), "false");
+    await field.clear();
+    await card.getByText("BELUM DIISI", { exact: true }).waitFor();
+  }
   await page.getByLabel("Suhu Freezer 7", { exact: true }).fill("-13,5");
   await page.getByLabel("Suhu Freezer 8", { exact: true }).fill("-14.5");
   await page
@@ -608,11 +628,23 @@ try {
   await page.reload();
   await page.getByLabel("Suhu Freezer 7", { exact: true }).waitFor();
   assert.equal(await page.locator(".temperature-input-card").count(), 7);
-  for (let i = 1; i <= 7; i++)
+  const readings = ["-30", "-5", "-0.5", "-15.5", "-15.5", "-15.5", "0"];
+  for (const [index, reading] of readings.entries()) {
+    const number = index + 1;
     await page
-      .getByLabel("Suhu Freezer " + i, { exact: true })
-      .fill(i === 7 ? "-13,5" : "-15.5");
+      .getByLabel("Suhu Freezer " + number, { exact: true })
+      .fill(reading);
+    if ([1, 2, 3, 7].includes(number))
+      await page
+        .locator("#freezer-" + number + "-action")
+        .fill("TEST ONLY SOP action");
+  }
   await draw(page);
+  const lastField = page.getByLabel("Suhu Freezer 7", { exact: true });
+  await lastField.fill("23");
+  await doubleSubmit(page);
+  assert.equal(state.saves.length, 0);
+  await lastField.fill("0");
   const savedResponse = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname === "/api/temperatures/freezer" &&
@@ -630,7 +662,18 @@ try {
     state.saves.at(-1).body.deviceRefs[6].id,
     state.registrations[1].id,
   );
-  assert.equal(state.saves.at(-1).body.values[6], -13.5);
+  assert.deepEqual(state.saves.at(-1).body.values, readings.map(Number));
+  await page.reload();
+  await page.getByRole("button", { name: "Edit", exact: true }).first().click();
+  const reloadedField = page.getByLabel("Suhu Freezer 7", { exact: true });
+  assert.equal(await reloadedField.inputValue(), "0");
+  await reloadedField.fill("23");
+  await page.getByText(positiveMessage, { exact: true }).waitFor();
+  await reloadedField.fill("0");
+  await page
+    .getByText(positiveMessage, { exact: true })
+    .waitFor({ state: "hidden" });
+  await page.reload();
   await add.click();
   for (let i = 1; i <= 8; i++)
     await page

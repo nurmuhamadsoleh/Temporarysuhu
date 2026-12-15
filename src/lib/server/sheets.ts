@@ -10,6 +10,7 @@ import {
   type MeasurementInput,
   type Sop,
   normalize,
+  temperatureValueSchema,
 } from "@/lib/domain";
 import {
   DEFAULT_TEMPERATURE_POLICY,
@@ -521,6 +522,7 @@ export async function getRecords(kind: Kind) {
       : rows("TEMPERATURE_DEVICE_STATES"),
     ids.TEMPERATURE_READINGS === undefined ? [] : rows("TEMPERATURE_READINGS"),
   ]);
+  const readingSchema = temperatureValueSchema(kind).nullable();
   return data
     .slice(1)
     .filter((row) => row[0])
@@ -589,20 +591,13 @@ export async function getRecords(kind: Kind) {
                 503,
                 "Versi pembacaan perangkat belum konsisten.",
               );
-            const value = p[5] === "" ? null : p[5];
-            if (
-              value !== null &&
-              (typeof value !== "number" ||
-                !Number.isFinite(value) ||
-                Math.abs(value * 10 - Math.round(value * 10)) > 1e-7 ||
-                value < config[kind].min ||
-                value > config[kind].max)
-            )
+            const reading = readingSchema.safeParse(p[5] === "" ? null : p[5]);
+            if (!reading.success)
               throw new AppError(
                 409,
                 "Sel suhu perangkat bukan NUMBER dengan presisi yang sesuai.",
               );
-            r.values.push(value === null ? null : normalize(value as number));
+            r.values.push(reading.data);
             const d = deviceInputSchema.parse({
               missingReason: String(p[7] || ""),
               correctiveAction: String(p[8] || ""),

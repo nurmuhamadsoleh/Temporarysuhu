@@ -64,11 +64,15 @@ export const timeSchema = z
   .string()
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Jam tidak valid");
 export function temperatureValueSchema(kind: Kind) {
-  return z
-    .number()
-    .finite()
-    .min(config[kind].min)
-    .max(config[kind].max)
+  const number = z.number().finite();
+  const reading =
+    kind === "freezer"
+      ? number.max(
+          0,
+          "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
+        )
+      : number.min(config.chiller.min).max(config.chiller.max);
+  return reading
     .refine(
       (v) => Math.abs(v * 10 - Math.round(v * 10)) < 1e-7,
       "Gunakan kelipatan 0,1°C",

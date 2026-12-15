@@ -662,7 +662,7 @@ it("persists six Freezers in normalized rows while keeping all existing legacy m
       "legacy-hash",
     ),
     oldRow = structuredClone(tables["Suhu Freezer"][1]);
-  const body = dynamicFreezer([-18, -15.5, -13.5, -10, null, -7.9]);
+  const body = dynamicFreezer([-30, -15.5, -13.5, -10, null, 0]);
   const saved = await createTemperatureRecord(
     "freezer",
     body,
@@ -682,16 +682,16 @@ it("persists six Freezers in normalized rows while keeping all existing legacy m
   );
   expect(tables["Suhu Freezer"][2][7]).toBe(actor.name);
   expect(tables["Suhu Freezer"][2].slice(3, 7)).toEqual([
-    -18, -15.5, -13.5, -10,
+    -30, -15.5, -13.5, -10,
   ]);
   expect(tables.TEMPERATURE_READINGS).toHaveLength(7);
   expect(tables.TEMPERATURE_READINGS.slice(1).map((r) => r[5])).toEqual([
-    -18,
+    -30,
     -15.5,
     -13.5,
     -10,
     "",
-    -7.9,
+    0,
   ]);
   const before = m.batch.mock.calls.length;
   expect(
@@ -711,7 +711,10 @@ it("persists six Freezers in normalized rows while keeping all existing legacy m
   ).toEqual(legacy.values);
   expect(
     (await getCorrections()).map((a) => [a.recordId, a.deviceNumber]),
-  ).toEqual([[saved.id, 6]]);
+  ).toEqual([
+    [saved.id, 1],
+    [saved.id, 6],
+  ]);
   const report = await getControlData({
     kind: "freezer",
     deviceNumber: 6,
@@ -724,7 +727,7 @@ it("persists six Freezers in normalized rows while keeping all existing legacy m
   });
   expect(report.report.readings).toHaveLength(1);
   expect(report.report.readings[0]).toMatchObject({
-    temperatureCelsius: -7.9,
+    temperatureCelsius: 0,
     deviceNumber: 6,
     deviceId: body.deviceRefs![5].id,
   });
@@ -793,9 +796,12 @@ it("keeps device identities, values and report actions aligned across inactive g
   ).rejects.toMatchObject({ status: 409 });
   await setTemperatureDeviceActive(added.id, false, added.version, admin);
   const changed = {
-    ...body,
+    ...dynamicFreezer(
+      devices.map((d) => (d.number === 7 ? 0 : -13.5)),
+      refs,
+    ),
+    signatureId: saved.signatureId,
     version: saved.updatedAt,
-    values: body.values.map(() => -13.5),
   };
   const edited = await updateTemperatureRecord(
     "freezer",
@@ -804,7 +810,14 @@ it("keeps device identities, values and report actions aligned across inactive g
     actor,
   );
   expect(measurementRefs(edited)).toEqual(refs);
-  expect(measurementValue(edited, 7)).toBe(-13.5);
+  expect(measurementValue(edited, 7)).toBe(0);
+  const reloaded = (await getRecords("freezer")).find(
+    (r) => r.id === edited.id,
+  )!;
+  expect(measurementValue(reloaded, 7)).toBe(0);
+  expect(reloaded.deviceStates?.at(-1)?.temperatureStatus).toBe(
+    "HIGH_TEMPERATURE",
+  );
 });
 it("rejects fabricated devices and stale provisional numbers without creating a measurement", async () => {
   const refs = defaultDevices("freezer").map((d) => ({

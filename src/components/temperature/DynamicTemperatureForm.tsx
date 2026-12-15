@@ -62,11 +62,18 @@ export function DynamicTemperatureForm({
               },
             }}
             render={({ field, fieldState }) => {
-              const parsed = parseTemperatureText(
-                  String(field.value ?? ""),
-                  kind,
-                ),
+              const text = String(field.value ?? ""),
+                parsed = parseTemperatureText(text, kind),
                 value = parsed.valid ? parsed.value : null;
+              // Let an unfinished sign or decimal separator remain editable.
+              const isDraft = /^(?:-|-?\d+[.,])$/.test(text.trim());
+              const error =
+                kind === "freezer"
+                  ? !parsed.valid &&
+                    (!isDraft || fieldState.error?.message === parsed.message)
+                    ? parsed.message
+                    : undefined
+                  : fieldState.error?.message;
               return (
                 <TemperatureInputField
                   id={"temperature-" + device.id}
@@ -92,7 +99,7 @@ export function DynamicTemperatureForm({
                     void trigger(`values.${index}`);
                   }}
                   disabled={disabled || (!device.active && !editing)}
-                  error={fieldState.error?.message}
+                  error={error}
                   onRemove={
                     !editing && (!device.persisted || !device.active)
                       ? () => onRemove(device.id)

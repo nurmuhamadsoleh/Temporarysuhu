@@ -21,6 +21,11 @@ it.each([
   ["-15,5", "freezer", -15.5],
   ["-15.5", "freezer", -15.5],
   ["-18", "freezer", -18],
+  ["-30", "freezer", -30],
+  ["-22.1", "freezer", -22.1],
+  ["-5.9", "freezer", -5.9],
+  ["-0,5", "freezer", -0.5],
+  ["0", "freezer", 0],
   ["0", "chiller", 0],
   ["", "freezer", null],
   [" ", "chiller", null],
@@ -48,10 +53,16 @@ it.each([
 it.each([
   ["14.1", "chiller"],
   ["-2.1", "chiller"],
-  ["-22.1", "freezer"],
-  ["-5.9", "freezer"],
 ] as const)("enforces %s range", (text, kind) =>
   expect(parseTemperatureText(text, kind).valid).toBe(false),
+);
+it.each(["0.1", "0,1", "1", "23"])(
+  "rejects positive Freezer reading %s with a field message",
+  (text) =>
+    expect(parseTemperatureText(text, "freezer")).toEqual({
+      valid: false,
+      message: "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
+    }),
 );
 it("uses approved default counts with stable identities", () => {
   expect(DEFAULT_CHILLER_COUNT).toBe(6);
