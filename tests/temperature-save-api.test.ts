@@ -3,15 +3,18 @@ import { emptyDeviceInput } from "@/lib/temperature-policy";
 const m = vi.hoisted(() => ({
   actor: vi.fn(),
   create: vi.fn(),
+  update: vi.fn(),
   lock: vi.fn(),
 }));
 vi.mock("@/lib/server/auth", () => ({ requireActor: m.actor }));
 vi.mock("@/lib/server/storage", () => ({ locked: m.lock }));
 vi.mock("@/lib/server/sheets", () => ({
   createTemperatureRecord: m.create,
+  updateTemperatureRecord: m.update,
   getRecords: vi.fn(),
 }));
 import { POST } from "@/app/api/temperatures/[kind]/route";
+import { PATCH } from "@/app/api/temperatures/[kind]/[id]/route";
 import { AppError } from "@/lib/server/errors";
 import { FeatureUnavailable } from "@/lib/server/dependency-failure";
 const actor = {
@@ -24,23 +27,33 @@ function request(
   kind: string,
   values: (number | null)[],
   key = crypto.randomUUID(),
+  id?: string,
 ) {
-  return new Request("http://localhost:3000/api/temperatures/" + kind, {
-    method: "POST",
-    headers: {
-      origin: "http://localhost:3000",
-      "Content-Type": "application/json",
-      "Idempotency-Key": key,
+  return new Request(
+    "http://localhost:3000/api/temperatures/" + kind + (id ? "/" + id : ""),
+    {
+      method: id ? "PATCH" : "POST",
+      headers: {
+        origin: "http://localhost:3000",
+        "Content-Type": "application/json",
+        "Idempotency-Key": key,
+      },
+      body: JSON.stringify({
+        date: "2026-11-04",
+        time: "03:00",
+        values,
+        ...(values.length === 7 && {
+          deviceRefs: values.map((_, index) => ({
+            id: "device-" + (index + 1),
+            number: index + 1,
+          })),
+        }),
+        devices: values.map(emptyDeviceInput),
+        notes: "DATA UJI",
+        signatureId: crypto.randomUUID(),
+      }),
     },
-    body: JSON.stringify({
-      date: "2026-11-04",
-      time: "03:00",
-      values,
-      devices: values.map(emptyDeviceInput),
-      notes: "DATA UJI",
-      signatureId: crypto.randomUUID(),
-    }),
-  });
+  );
 }
 beforeEach(() => {
   vi.clearAllMocks();
@@ -59,7 +72,7 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 it.each([
   ["chiller", [0, 1.8, 2.3, null, 4.7]],
-  ["freezer", [-18.5, -20.7, null, -19.8]],
+  ["freezer", [-30, -5, -0.5, null, -22, -6, 0]],
 ] as const)(
   "saves %s via the authenticated server identity and a stable idempotency key",
   async (kind, values) => {
@@ -78,6 +91,29 @@ it.each([
     const body = await res.json();
     expect(body.data.createdBy).toBe(actor.id);
     expect(body.data.officer).toBe(actor.name);
+  },
+);
+it.each([0.1, 1, 23])(
+  "rejects positive Freezer reading %s before create or edit writes",
+  async (positive) => {
+    const kind = "freezer";
+    const id = "measurement";
+    const values = [-30, -22, -6, -5, -0.5, 0, positive];
+    const create = await POST(request(kind, values), {
+      params: Promise.resolve({ kind }),
+    });
+    const update = await PATCH(request(kind, values, undefined, id), {
+      params: Promise.resolve({ kind, id }),
+    });
+    for (const response of [create, update]) {
+      expect(response.status).toBe(400);
+      expect((await response.json()).message).toBe(
+        "values.6: Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
+      );
+    }
+    expect(m.lock).not.toHaveBeenCalled();
+    expect(m.create).not.toHaveBeenCalled();
+    expect(m.update).not.toHaveBeenCalled();
   },
 );
 it.each([401, 403])(
