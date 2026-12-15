@@ -19,3 +19,25 @@ export function authErrorMessage(code?: string) {
     ? messages[safeCode]
     : "Login belum dapat diselesaikan. Coba lagi atau hubungi administrator.";
 }
+
+const loopback = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+export function localGoogleAuthUrl(
+  current: URL,
+  developmentOrigin?: string,
+): URL | undefined {
+  if (!developmentOrigin || !loopback.has(current.hostname)) return;
+  const target = new URL(developmentOrigin);
+  if (
+    !loopback.has(target.hostname) ||
+    target.protocol !== current.protocol ||
+    target.port !== current.port ||
+    target.hostname === current.hostname
+  )
+    return;
+
+  // NextAuth writes its OAuth cookies on the host that starts sign-in.
+  target.pathname = current.pathname;
+  target.search = current.search;
+  return target;
+}

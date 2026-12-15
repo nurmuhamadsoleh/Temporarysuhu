@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions, googleConfigured } from "@/lib/server/auth";
+import {
+  authOptions,
+  developmentAuthOrigin,
+  googleConfigured,
+} from "@/lib/server/auth";
 import { AuthFrame } from "@/components/auth/AuthFrame";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { AccountActions } from "@/components/auth/AccountActions";
@@ -20,7 +24,11 @@ export default async function Page() {
         Daftarkan akun Google Anda untuk mengakses sistem monitoring suhu PT
         Boga Rasa Tama.
       </p>
-      <GoogleButton register configured={googleConfigured()} />
+      <GoogleButton
+        register
+        configured={googleConfigured()}
+        developmentOrigin={developmentAuthOrigin()}
+      />
       <p className="sop-notice">
         Pendaftaran memerlukan persetujuan administrator. Akun baru belum
         memiliki akses ke workspace.

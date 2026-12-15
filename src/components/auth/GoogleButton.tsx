@@ -2,15 +2,27 @@
 import { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { LoaderCircle } from "lucide-react";
+import { localGoogleAuthUrl } from "@/lib/auth-feedback";
+
+function alignDevelopmentOrigin(origin?: string) {
+  const url = localGoogleAuthUrl(new URL(window.location.href), origin);
+  if (url) window.location.replace(url.href);
+  return Boolean(url);
+}
 export function GoogleButton({
   register = false,
   configured,
+  developmentOrigin,
 }: {
   register?: boolean;
   configured: boolean;
+  developmentOrigin?: string;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  useEffect(() => {
+    alignDevelopmentOrigin(developmentOrigin);
+  }, [developmentOrigin]);
   useEffect(() => {
     const restored = () => {
       setBusy(false);
@@ -43,6 +55,7 @@ export function GoogleButton({
         disabled={busy || !configured}
         aria-busy={busy}
         onClick={async () => {
+          if (alignDevelopmentOrigin(developmentOrigin)) return;
           setBusy(true);
           setError("");
           try {
