@@ -20,7 +20,7 @@ vi.mock("@/lib/server/user-service", () => ({
 }));
 import { authOptions } from "@/lib/server/auth";
 import { AppError } from "@/lib/server/errors";
-import { authErrorMessage } from "@/lib/auth-feedback";
+import { authErrorMessage, localGoogleAuthUrl } from "@/lib/auth-feedback";
 const jwt = authOptions.callbacks!.jwt!,
   session = authOptions.callbacks!.session!;
 const identity = {
@@ -168,4 +168,36 @@ it.each([
   "TOKEN-DO-NOT-RENDER",
 ])("never echoes untrusted error code %j", (value) => {
   expect(authErrorMessage(value)).not.toContain(value);
+});
+
+it.each(["/login", "/register"])(
+  "keeps Google OAuth on the configured loopback host for %s",
+  (path) => {
+    const query = "?error=OAuthCallback";
+    const current = new URL(`http://localhost:3001${path}${query}`);
+    expect(localGoogleAuthUrl(current, "http://127.0.0.1:3001")?.href).toBe(
+      `http://127.0.0.1:3001${path}${query}`,
+    );
+  },
+);
+
+it.each([
+  undefined,
+  "http://localhost:3001",
+  "http://127.0.0.1:3002",
+  "https://127.0.0.1:3001",
+  "https://example.test",
+])("keeps the current login origin with config %s", (origin) => {
+  expect(
+    localGoogleAuthUrl(new URL("http://localhost:3001/login"), origin),
+  ).toBeUndefined();
+});
+
+it("never moves a remote development page to a loopback address", () => {
+  expect(
+    localGoogleAuthUrl(
+      new URL("http://example.test:3001/login"),
+      "http://127.0.0.1:3001",
+    ),
+  ).toBeUndefined();
 });

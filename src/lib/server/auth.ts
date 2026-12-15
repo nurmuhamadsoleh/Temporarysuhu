@@ -50,6 +50,14 @@ export const googleConfigured = () =>
     (process.env.AUTH_GOOGLE_ID || process.env.GOOGLE_CLIENT_ID) &&
     (process.env.AUTH_GOOGLE_SECRET || process.env.GOOGLE_CLIENT_SECRET),
   );
+export function developmentAuthOrigin() {
+  if (process.env.NODE_ENV !== "development") return;
+  try {
+    return authOrigin();
+  } catch {
+    return undefined;
+  }
+}
 export const authOptions: NextAuthOptions = {
   useSecureCookies:
     process.env.NODE_ENV === "production" ||

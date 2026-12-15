@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import {
   authOptions,
+  developmentAuthOrigin,
   googleConfigured,
   legacyEnabled,
 } from "@/lib/server/auth";
@@ -32,7 +33,10 @@ export default async function Login({
         Gunakan akun Google yang telah terdaftar untuk mengakses sistem
         monitoring suhu.
       </p>
-      <GoogleButton configured={googleConfigured()} />
+      <GoogleButton
+        configured={googleConfigured()}
+        developmentOrigin={developmentAuthOrigin()}
+      />
       <p className="muted">
         Belum memiliki akun?{" "}
         <Link href="/register" className="text-link">
