@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-06T03:39:37.210Z",
+  "mode": "real dynamic form and report selector with isolated API fixtures; no production writes",
+  "cases": [
+    {
+      "kind": "chiller",
+      "defaultInputs": 5,
+      "celsiusSuffix": true,
+      "commaAndDot": true,
+      "incompleteTextPreserved": true,
+      "statusLive": true,
+      "petugasCannotRegister": true,
+      "nullAndCorrectionMapping": true,
+      "retryKeysAndImageStable": true,
+      "historyRefresh": true,
+      "passed": true
+    },
+    {
+      "kind": "freezer",
+      "defaultInputs": 6,
+      "celsiusSuffix": true,
+      "commaAndDot": true,
+      "incompleteTextPreserved": true,
+      "statusLive": true,
+      "petugasCannotRegister": true,
+      "nullAndCorrectionMapping": true,
+      "retryKeysAndImageStable": true,
+      "historyRefresh": true,
+      "passed": true
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "addRemoveStableIdentity": true,
+      "draftRenumberKeepsValuesAndCorrections": true,
+      "configurationPersistsAfterReload": true,
+      "seventhDeviceSubmitted": true,
+      "automaticEighthRegistrationOnSave": true,
+      "deactivateReactivatePreservesHistory": true,
+      "productionCss": true,
+      "viewports": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "passed": true
+    }
+  ],
+  "reportSelectorHasNewDevice": true,
+  "passed": true
+}

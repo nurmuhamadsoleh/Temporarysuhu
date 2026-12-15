@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-03T09:23:36.677Z",
+  "name": "temperatursuhu.bogarasatama.com",
+  "results": [
+    {
+      "provider": "Google",
+      "httpStatus": 200,
+      "rcode": 3,
+      "answerCount": 0
+    },
+    {
+      "provider": "Cloudflare",
+      "httpStatus": 200,
+      "rcode": 3,
+      "answerCount": 0
+    }
+  ]
+}

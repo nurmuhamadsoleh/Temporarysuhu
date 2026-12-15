@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Drawer } from "antd";
-import { signOut } from "next-auth/react";
+import { useLogout } from "@/hooks/use-logout";
+import { toast } from "sonner";
 import {
   LayoutDashboard,
   Thermometer,
@@ -89,6 +90,7 @@ export function Shell({
   actor: Actor;
   children: React.ReactNode;
 }) {
+  const { busy: loggingOut, logout } = useLogout();
   const path = usePathname(),
     [open, setOpen] = useState(false);
   useEffect(() => {
@@ -165,7 +167,12 @@ export function Shell({
             <button
               className="icon-btn"
               aria-label="Keluar"
-              onClick={() => void signOut({ callbackUrl: "/login" })}
+              disabled={loggingOut}
+              aria-busy={loggingOut}
+              onClick={async () => {
+                const error = await logout();
+                if (error) toast.error(error);
+              }}
             >
               <LogOut size={18} />
             </button>

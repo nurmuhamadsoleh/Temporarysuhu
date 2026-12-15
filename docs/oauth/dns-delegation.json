@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-03T09:26:22.231Z",
+  "rows": [
+    {
+      "name": "bogarasatama.com",
+      "type": "NS",
+      "rcode": 0,
+      "answerCount": 2,
+      "authorityNames": []
+    },
+    {
+      "name": "bogarasatama.com",
+      "type": "A",
+      "rcode": 0,
+      "answerCount": 2,
+      "authorityNames": []
+    },
+    {
+      "name": "temperatursuhu.bogarasatama.com",
+      "type": "CNAME",
+      "rcode": 3,
+      "answerCount": 0,
+      "authorityNames": [
+        "bogarasatama.com."
+      ]
+    }
+  ]
+}

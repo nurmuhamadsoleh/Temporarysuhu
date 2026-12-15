@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-03",
+  "next": "16.4.3",
+  "nextAuth": "4.24.15",
+  "localNode": "22.22.3",
+  "rendering": "Node server plus client interaction islands; no static export",
+  "startupPolicy": "optional-legacy-canonical-hybrid-v1",
+  "typecheckExitCode": 0,
+  "lintExitCode": 0,
+  "unitTests": {"exitCode": 0, "filesPassed": 40, "testsPassed": 279, "maxWorkers": 2},
+  "webpackBuildExitCode": 0,
+  "localRuntimeScenarios": {"passed": 7, "failed": 0},
+  "localBrowserQaPassed": true,
+  "dnsObservedResolved": true,
+  "productionHttpStatus": 500,
+  "latestHostingerLogReceived": false,
+  "productionRootCauseVerified": false,
+  "productionFixVerified": false,
+  "realGoogleLoginVerified": false,
+  "realAppUsersAccessVerified": false,
+  "hostingerSettingsChangedByAgent": false,
+  "dataSchemaOrSecretsChanged": false
+}

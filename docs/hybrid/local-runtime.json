@@ -1,0 +1,448 @@
+{
+  "at": "2026-11-03T16:41:23.971Z",
+  "mode": "isolated local Node production build; no real identity/Google Sheets operations",
+  "optionalDependencies": "database/storage unavailable and enabled signing incomplete",
+  "scenarios": [
+    {
+      "name": "missing legacy flag",
+      "routes": [
+        {
+          "route": "/",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/login",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/register",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/auth/error",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/dashboard",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-chiller",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-freezer",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/laporan",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/dashboard/users",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/api/health",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/health/ready",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/auth/session",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/temperatures/chiller",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/reports",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/users",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        }
+      ],
+      "providerIds": [
+        "google"
+      ],
+      "policySeen": true,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true,
+      "secretLeaked": false
+    },
+    {
+      "name": "empty legacy flag",
+      "routes": [
+        {
+          "route": "/",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/login",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/register",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/auth/error",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/dashboard",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-chiller",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-freezer",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/laporan",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/dashboard/users",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/api/health",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/health/ready",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/auth/session",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/temperatures/chiller",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/reports",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/users",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        }
+      ],
+      "providerIds": [
+        "google"
+      ],
+      "policySeen": true,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true,
+      "secretLeaked": false
+    },
+    {
+      "name": "uppercase false",
+      "routes": [
+        {
+          "route": "/",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/login",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/register",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/auth/error",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/dashboard",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-chiller",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-freezer",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/laporan",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/dashboard/users",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/api/health",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/health/ready",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/auth/session",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/temperatures/chiller",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/reports",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/users",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        }
+      ],
+      "providerIds": [
+        "google"
+      ],
+      "policySeen": true,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true,
+      "secretLeaked": false
+    },
+    {
+      "name": "explicit migration opt-in",
+      "routes": [
+        {
+          "route": "/",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/login",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/register",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/auth/error",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/dashboard",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-chiller",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/suhu-freezer",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/laporan",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/dashboard/users",
+          "status": 307,
+          "expected": 307,
+          "pass": true
+        },
+        {
+          "route": "/api/health",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/health/ready",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/auth/session",
+          "status": 200,
+          "expected": 200,
+          "pass": true
+        },
+        {
+          "route": "/api/temperatures/chiller",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/reports",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        },
+        {
+          "route": "/api/users",
+          "status": 401,
+          "expected": 401,
+          "pass": true
+        }
+      ],
+      "providerIds": [
+        "google",
+        "credentials"
+      ],
+      "policySeen": true,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true,
+      "secretLeaked": false
+    },
+    {
+      "name": "invalid legacy flag",
+      "exitCode": 1,
+      "criticalReported": true,
+      "fieldReported": true,
+      "policySeen": true,
+      "pass": true,
+      "secretLeaked": false
+    },
+    {
+      "name": "missing auth secret",
+      "exitCode": 1,
+      "criticalReported": true,
+      "fieldReported": true,
+      "policySeen": true,
+      "pass": true,
+      "secretLeaked": false
+    },
+    {
+      "name": "incorrect production hostname",
+      "exitCode": 1,
+      "criticalReported": true,
+      "fieldReported": true,
+      "policySeen": true,
+      "pass": true,
+      "secretLeaked": false
+    }
+  ],
+  "pass": true
+}

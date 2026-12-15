@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-03",
+  "localRuntime": {"node": "22.22.3", "next": "16.4.3", "nextAuth": "4.24.15", "os": "Windows"},
+  "typecheckExitCode": 0,
+  "lintExitCode": 0,
+  "tests": {"exitCode": 0, "filesPassed": 39, "testsPassed": 269, "maxWorkers": 2},
+  "webpackProductionBuildExitCode": 0,
+  "localProductionBrowserQaPassed": true,
+  "generatedProductionCallbackUriVerified": true,
+  "rejectedCallbackCreatesNoSession": true,
+  "testRecoveryRevision": "ec4a87eac9ddf53879baf8d1ae3b3c504d1fcc8d",
+  "publicCallbackDns": "NXDOMAIN — Google and Cloudflare",
+  "hostingerDnsTargetProvided": false,
+  "dnsChangedByAgent": false,
+  "hostingerDeploymentPerformedByAgent": false,
+  "realGoogleAccountLoginVerified": false,
+  "realAppUsersAccessVerified": false,
+  "historicalDataModified": false,
+  "secretsOrCertificatesModified": false,
+  "dependenciesChanged": false
+}

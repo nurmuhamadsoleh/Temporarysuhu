@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-03T21:38:19.181Z",
+  "mode": "real MeasurementForm in isolated browser fixture; API responses mocked; no Google Sheets writes",
+  "cases": [
+    {
+      "kind": "chiller",
+      "passed": true,
+      "doubleSubmitBlocked": true,
+      "uploadRetryKeyStable": true,
+      "measurementRetryKeyStable": true,
+      "sessionErrorVisible": true,
+      "inputsAndSignaturePreserved": true,
+      "decimalAndNullPreserved": true,
+      "historyRefreshed": true,
+      "noCspViolation": true
+    },
+    {
+      "kind": "freezer",
+      "passed": true,
+      "doubleSubmitBlocked": true,
+      "uploadRetryKeyStable": true,
+      "measurementRetryKeyStable": true,
+      "sessionErrorVisible": true,
+      "inputsAndSignaturePreserved": true,
+      "decimalAndNullPreserved": true,
+      "historyRefreshed": true,
+      "noCspViolation": true
+    }
+  ],
+  "passed": true
+}

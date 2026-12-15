@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-10T09:53:57.859Z",
+  "mode": "real component SSR/hydration with isolated auth transport mocks; no real account or Sheets writes",
+  "cases": [
+    {
+      "name": "auth-components",
+      "ssrHydrationClean": true,
+      "emptyCredentialsBlocked": true,
+      "invalidCredentialsDenied": true,
+      "undefinedResultNotSuccess": true,
+      "validCredentialsRedirect": true,
+      "duplicateRequestsBlocked": true,
+      "networkFailuresHandled": true,
+      "logoutRetry": true,
+      "bfcacheRestore": true
+    },
+    {
+      "name": "workspace-logout",
+      "networkErrorShown": true,
+      "duplicateRequestsBlocked": true,
+      "noUnhandledRejections": true
+    },
+    {
+      "name": "injected-DOM",
+      "warningReproduced": true,
+      "loginActionStillWorks": true,
+      "noAttributeRemoval": true
+    }
+  ],
+  "passed": true
+}

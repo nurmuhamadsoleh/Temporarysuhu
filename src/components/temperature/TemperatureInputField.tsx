@@ -2,7 +2,7 @@
 import { Card, Input, Tag, Typography, Button, ConfigProvider } from "antd";
 import { Thermometer } from "lucide-react";
 import type { ReactNode } from "react";
-import type { Kind } from "@/lib/domain";
+import { isNegativeFreezerField, type Kind } from "@/lib/domain";
 import type { getTemperatureStatus } from "@/lib/temperature-policy";
 export type TemperatureInputFieldProps = {
   id: string;
@@ -92,7 +92,9 @@ export function TemperatureInputField({
           onBlur={onBlur}
           disabled={disabled}
           status={error ? "error" : undefined}
-          maxLength={24}
+          maxLength={
+            isNegativeFreezerField(deviceType, deviceNumber) ? undefined : 24
+          }
           aria-invalid={!!error}
           aria-describedby={id + "-status" + (error ? " " + id + "-error" : "")}
           styles={{

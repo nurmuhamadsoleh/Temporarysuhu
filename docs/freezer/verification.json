@@ -1,0 +1,135 @@
+{
+  "at": "2026-11-03T22:47:01.015Z",
+  "node": "v22.22.3",
+  "next": "16.4.3",
+  "initialFreezerPolicy": {
+    "minSlider": -22,
+    "maxSlider": -6,
+    "step": 0.1,
+    "normalMin": -18,
+    "normalMax": -10,
+    "warningMax": -8
+  },
+  "checks": {
+    "unitAndRegression": {
+      "files": 44,
+      "tests": 336,
+      "exitCode": 0
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "lint": {
+      "command": "npm run lint (via npm CLI)",
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "productionBuild": {
+      "command": "node node_modules/next/dist/bin/next build --webpack",
+      "exitCode": 0
+    },
+    "browser": {
+      "passed": true,
+      "evidence": "browser-form-results.json",
+      "assertions": [
+        "LOW to NORMAL",
+        "badge/value/track/handle colors",
+        "tooltip -13,5°C",
+        "-6 above -22",
+        "decimal and null persistence payloads",
+        "safe retries and double submit",
+        "Chiller regression"
+      ],
+      "fixtureOnly": true
+    },
+    "startup": {
+      "passed": true,
+      "routeChecks": 13,
+      "evidence": "local-runtime.json",
+      "fixtureOnly": true
+    }
+  },
+  "dataChanges": {
+    "productionWrites": false,
+    "sheetHeadersChanged": false,
+    "historicalRowsRewritten": false,
+    "chillerBoundsChanged": false,
+    "dependenciesChanged": false,
+    "appConfigMetadataOnFutureAdminSave": [
+      "defaultsVersion",
+      "freezerPolicyExplicit"
+    ]
+  },
+  "production": {
+    "hostingerDeployed": false,
+    "authenticatedGoogleSheetsWriteTested": false,
+    "customAdministratorPoliciesPreserved": true
+  },
+  "files": [
+    {
+      "path": "src/config/temperature.ts",
+      "sha256": "f167452f5ce82c400f0d5b9f9f8f2c20d13d355b75ea64c2e13c62a41ef3a1b8"
+    },
+    {
+      "path": "src/lib/temperature-policy.ts",
+      "sha256": "af1bef74ed5cc10b81e5dd1707ca6a10d02455057832e02c1173432848388c8a"
+    },
+    {
+      "path": "src/lib/domain.ts",
+      "sha256": "78745fe7d1b93402224f3182551a89e5a95e003de2b35e91a53abc0b6e3bb838"
+    },
+    {
+      "path": "src/lib/server/sheets.ts",
+      "sha256": "fe0430d5a3a80506ad678e37087495080ef9ca62b38094d3402482f8601694dd"
+    },
+    {
+      "path": "src/components/temperature/TemperatureVerticalSlider.tsx",
+      "sha256": "a78d926d7a9522aa045ffb5dae7f97967a12b27f6eba91aecd57ceedd6e7c979"
+    },
+    {
+      "path": "src/components/temperature/MeasurementForm.tsx",
+      "sha256": "2cd0e113266a355707a052c53199c455802fe934eecfb8da75e9f76b8d03e5e5"
+    },
+    {
+      "path": "src/components/temperature/TemperaturePolicyEditor.tsx",
+      "sha256": "70c0d9155d801789b57c122b119b5c57e43e3251767b61056f8b4fe3441658be"
+    },
+    {
+      "path": "src/components/dashboard/Dashboard.tsx",
+      "sha256": "769fd0f4550109d45d0e9621cc455d27cd4ac9ec27d65cdefe5e2f626cbb997c"
+    },
+    {
+      "path": "src/lib/temperature-report/model.ts",
+      "sha256": "e3f3fbd1cd498edfb73e608567d6058dc4c514f5731cc5622711ddea5c678a26"
+    },
+    {
+      "path": "src/lib/server/control-records.ts",
+      "sha256": "4bd63a979bdbbb45b2d5631574aade356a0891a148ae4c3282e0ecfbd402d171"
+    },
+    {
+      "path": "src/lib/temperature-report/scene.ts",
+      "sha256": "12f012f393fd0fa04f97f5dbf32ec2cd66c818aadc853f1541eb55e82d774a6d"
+    },
+    {
+      "path": "tests/freezer-policy.test.tsx",
+      "sha256": "a7f311bd980416333a812502a1c8b8dd53144474448627f70ee92a91fb6ead08"
+    },
+    {
+      "path": "tests/temperature-policy.test.ts",
+      "sha256": "41440a7274a8d2aa272718090b2bac487f63e2b5ef098926ecf1b3859d7274ba"
+    },
+    {
+      "path": "tests/temperature-workflow.test.ts",
+      "sha256": "4d1ccfb86f9c69be652437aafe1dbe8f9c5ee0bd1005401e7d3354c2eb1f729b"
+    },
+    {
+      "path": "tests/sheets.test.ts",
+      "sha256": "c8d0ec0a6c120c7b2fffb8f7448df559a152966d28cf9e1ebbd102ccd1de61b3"
+    },
+    {
+      "path": "tests/visual/measurement-save.mjs",
+      "sha256": "0d26c958b0d1b51800e68080d9a6dc09b1c1db07f3caafd50d02561a8d3008fc"
+    }
+  ]
+}

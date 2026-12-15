@@ -1038,3 +1038,44 @@ it("keeps stored active Freezer 6 visible despite the new five-device default", 
   ).toMatchObject({ number: 6, active: true, version: "existing-v1" });
   expect(m.batch).not.toHaveBeenCalled();
 });
+
+it.each([1, 2, 3, 4, 5, 6])(
+  "creates and updates negative temperatures outside old bounds for Freezer %i",
+  async (number) => {
+    for (const value of [-1, -18.5, -22, -66, -70, -0.01]) {
+      const values = Array.from({ length: 6 }, () => -18.5);
+      values[number - 1] = value;
+      const body = dynamicFreezer(values);
+      const record = await createTemperatureRecord(
+        "freezer",
+        body,
+        actor,
+        `negative-${number}-${value}`,
+        "hash",
+      );
+      expect(record.values[number - 1]).toBe(value);
+      expect(
+        (await getRecords("freezer")).find((r) => r.id === record.id)?.values[
+          number - 1
+        ],
+      ).toBe(value);
+      const changed = dynamicFreezer(values);
+      const updated = await updateTemperatureRecord(
+        "freezer",
+        record.id,
+        {
+          ...changed,
+          signatureId: record.signatureId,
+          version: record.updatedAt,
+        },
+        actor,
+      );
+      expect(updated.values[number - 1]).toBe(value);
+      expect(
+        tables.TEMPERATURE_READINGS.find(
+          (r) => r[1] === record.id && r[4] === number,
+        )?.[5],
+      ).toBe(value);
+    }
+  },
+);

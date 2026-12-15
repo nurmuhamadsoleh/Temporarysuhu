@@ -1,0 +1,69 @@
+{
+  "at": "2026-11-12T05:20:01.537Z",
+  "mode": "real dynamic form and report selector with isolated API fixtures; no production writes",
+  "cases": [
+    {
+      "kind": "chiller",
+      "defaultInputs": 6,
+      "celsiusSuffix": true,
+      "commaAndDot": true,
+      "incompleteTextPreserved": true,
+      "statusLive": true,
+      "petugasCannotRegister": true,
+      "nullAndCorrectionMapping": true,
+      "noMissingReasonFields": true,
+      "allNullSessionRejected": true,
+      "retryKeysAndImageStable": true,
+      "historyRefresh": true,
+      "passed": true
+    },
+    {
+      "kind": "freezer",
+      "defaultInputs": 5,
+      "celsiusSuffix": true,
+      "commaAndDot": true,
+      "incompleteTextPreserved": true,
+      "statusLive": true,
+      "petugasCannotRegister": true,
+      "nullAndCorrectionMapping": true,
+      "noMissingReasonFields": true,
+      "allNullSessionRejected": true,
+      "retryKeysAndImageStable": true,
+      "historyRefresh": true,
+      "passed": true
+    },
+    {
+      "role": "SUPER_ADMIN",
+      "addRemoveStableIdentity": true,
+      "draftRenumberKeepsValuesAndCorrections": true,
+      "configurationPersistsAfterReload": true,
+      "seventhDeviceSubmitted": true,
+      "automaticEighthRegistrationOnSave": true,
+      "deactivateReactivatePreservesHistory": true,
+      "productionCss": true,
+      "viewports": [
+        320,
+        390,
+        768,
+        1280
+      ],
+      "passed": true
+    }
+  ],
+  "freezerStatusChecks": {
+    "boundaries": 11,
+    "borderAndBadge": true,
+    "descriptions": true,
+    "incompleteRecovery": true,
+    "independentDevices": true,
+    "correctiveActionPreserved": true,
+    "additionalDevicesIndependent": true
+  },
+  "chillerDynamic": {
+    "seventhRegistered": true,
+    "persistsAfterRefresh": true,
+    "stableIdentity": true
+  },
+  "reportSelectorHasNewDevice": true,
+  "passed": true
+}

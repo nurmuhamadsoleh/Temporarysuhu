@@ -1,0 +1,258 @@
+{
+  "at": "2026-12-10T09:57:42.671Z",
+  "versions": {
+    "next": "16.4.3",
+    "bundlerTested": "Turbopack development, Webpack production",
+    "react": "19.3.1",
+    "nextAuth": "4.24.15",
+    "node": "22.22.3"
+  },
+  "rootCause": {
+    "assessment": "External DOM mutation explains the screenshot. The specific extension/antivirus product in the original browser profile has not been identified.",
+    "attributes": [
+      "__processed_*",
+      "bis_register",
+      "bis_skin_checked"
+    ],
+    "presentInApplicationSource": false,
+    "presentInSelectedReactAntdNextAuthDependencies": false,
+    "presentInCleanServerHtml": false,
+    "cleanBrowserHydration": true,
+    "controlledInjectionReproducesWarning": true,
+    "loginStillWorksAfterControlledInjection": true,
+    "rootLayoutAndAuthFrameChanged": false,
+    "blanketSuppressionAdded": false,
+    "ssrDisabled": false,
+    "domAttributesRemoved": false,
+    "reference": "https://nextjs.org/docs/messages/react-hydration-error"
+  },
+  "changes": [
+    {
+      "before": "busy state alone could permit synchronously dispatched duplicate requests",
+      "after": "useRef single-flight guard plus disabled/busy state"
+    },
+    {
+      "before": "undefined legacy signIn result could trigger a success redirect",
+      "after": "only ok=true with no error navigates; error state cleared on retry"
+    },
+    {
+      "before": "legacy success used push and unlocked before navigation settled",
+      "after": "replace /auth/continue and keep attempt locked until navigation or restored history page"
+    },
+    {
+      "before": "logout promises from account actions and workspace were unhandled on rejection",
+      "after": "shared useLogout catches failures, shows safe feedback and permits retry"
+    },
+    {
+      "before": "pageshow could reset an active attempt on the first page load",
+      "after": "reset only on persisted browser-history restore"
+    }
+  ],
+  "inspectedFiles": [
+    "src/app/layout.tsx",
+    "src/components/auth/AuthFrame.tsx",
+    "src/components/layout/UIProvider.tsx",
+    "src/app/login/page.tsx",
+    "src/app/login/legacy/page.tsx",
+    "src/app/register/page.tsx",
+    "src/app/auth/continue/page.tsx",
+    "src/app/auth/error/page.tsx",
+    "src/app/pending/page.tsx",
+    "src/app/account-status/page.tsx",
+    "src/app/(dashboard)/layout.tsx",
+    "src/app/api/auth/[...nextauth]/route.ts",
+    "src/lib/server/auth.ts",
+    "src/lib/server/user-service.ts",
+    "src/lib/users.ts",
+    "src/lib/server/runtime-config.mjs",
+    "src/lib/security/headers.ts",
+    "src/proxy.ts",
+    "src/instrumentation.ts",
+    "src/app/error.tsx",
+    "src/app/global-error.tsx",
+    "src/components/auth/CompleteRegistration.tsx",
+    "src/components/auth/AuthFailure.tsx",
+    "next.config.ts",
+    "package.json",
+    "node_modules/next-auth/core/lib/cookie.js",
+    "node_modules/next/dist/client/components/error-boundary.d.ts",
+    "src/components/auth/GoogleButton.tsx",
+    "src/components/auth/LegacyLogin.tsx",
+    "src/components/auth/AccountActions.tsx",
+    "src/components/layout/Shell.tsx",
+    "src/hooks/use-logout.ts",
+    "tests/auth-credential-regression.test.ts",
+    "tests/auth-ssr.test.tsx",
+    "tests/visual/auth-interactions.mjs",
+    "tests/visual/auth-next-hydration.mjs"
+  ],
+  "modifiedFiles": [
+    {
+      "file": "src/components/auth/GoogleButton.tsx",
+      "sha256": "eae0ef5ea06a7565f0da12bdcfe4e9fa69907aa66544bedf7bab3b47b005f021"
+    },
+    {
+      "file": "src/components/auth/LegacyLogin.tsx",
+      "sha256": "d96b50e39c7a5132a816e71d7e1b42938f11aa0af4f7b525f4f5068d980fed04"
+    },
+    {
+      "file": "src/components/auth/AccountActions.tsx",
+      "sha256": "21bf25abb2dc25bf67ea8553e81d41a7443ccb5d0d4eadc1e05e6ea4067f2e2b"
+    },
+    {
+      "file": "src/components/layout/Shell.tsx",
+      "sha256": "d82796804c2c08d9b839d244c54b37081ec84eef402ff441766387e97e749518"
+    },
+    {
+      "file": "src/hooks/use-logout.ts",
+      "sha256": "38254c1032d6790015a9ef8556532fe829f59dd1fe90bd00f60ac56e70ef7e64"
+    },
+    {
+      "file": "tests/auth-credential-regression.test.ts",
+      "sha256": "a12dc72950326afe0d5eb1b9ce329d6126d3a6f152ae74169abd8d72d70d0681"
+    },
+    {
+      "file": "tests/auth-ssr.test.tsx",
+      "sha256": "3c54e756f795e32a4231a4e4d5fa358fcfc1d0b553f1b61003a15381a066469f"
+    },
+    {
+      "file": "tests/visual/auth-interactions.mjs",
+      "sha256": "409ea291d48b63bee4b144fb969fc6b760c818eb2619830d16cff7e8eb2c0fa3"
+    },
+    {
+      "file": "tests/visual/auth-next-hydration.mjs",
+      "sha256": "c475a9d070fc3ec47d5cb8709bf7bc9c6a813e8e8afb631b88badb4c9fbd13aa"
+    }
+  ],
+  "security": {
+    "googleOAuthPrimaryUnchanged": true,
+    "legacyProviderRemainsExplicitOptIn": true,
+    "sessionAndRolesServerSideUnchanged": true,
+    "cookies": "official NextAuth HttpOnly/SameSite=lax; Secure in production",
+    "sessionLifetimeHours": 8,
+    "oauthStatePkceNonceUnchanged": true,
+    "noSecretsLogged": true,
+    "noDatabaseSchemaOrHistoricalDataChanges": true,
+    "noDependencyUpgrade": true,
+    "noProductionEnvironmentChanges": true
+  },
+  "verification": {
+    "checks": {
+      "tests": 0,
+      "typecheck": 0,
+      "lint": 0,
+      "build": 0
+    },
+    "unitTestFiles": 51,
+    "unitTestsPassed": 434,
+    "componentBrowserPassed": true,
+    "turbopackBrowserPassed": true,
+    "jwtExpiry": {
+      "activeFixtureDecoded": true,
+      "expiredFixtureRejected": true,
+      "mode": "official NextAuth JWT codec with ephemeral fixture secret; token and secret not written or logged"
+    },
+    "importAudit": {
+      "sourceFiles": 130,
+      "localImports": 369,
+      "passed": true
+    },
+    "screenshots": [
+      "output/auth-hydration/normal-clean-profile.png",
+      "output/auth-hydration/incognito-clean.png"
+    ]
+  },
+  "scenarios": [
+    {
+      "number": 1,
+      "name": "Initial Login",
+      "result": "passed",
+      "mode": "real local Next.js Turbopack, clean normal and incognito"
+    },
+    {
+      "number": 2,
+      "name": "Refresh Login",
+      "result": "passed",
+      "mode": "real local Next.js Turbopack"
+    },
+    {
+      "number": 3,
+      "name": "Valid credentials",
+      "result": "passed with fixtures",
+      "mode": "real bcrypt verifier plus browser transport mock; no real account login"
+    },
+    {
+      "number": 4,
+      "name": "Invalid credentials",
+      "result": "passed",
+      "mode": "backend verifier tests plus browser error rendering"
+    },
+    {
+      "number": 5,
+      "name": "Empty input",
+      "result": "passed",
+      "mode": "native HTML validation and server validation tests"
+    },
+    {
+      "number": 6,
+      "name": "Repeated Login clicks",
+      "result": "passed",
+      "mode": "triple synchronous event dispatch, one request; Google and legacy"
+    },
+    {
+      "number": 7,
+      "name": "Redirect after login",
+      "result": "passed with fixtures",
+      "mode": "browser router target /auth/continue and server callback routing tests; actual authenticated Dashboard not tested"
+    },
+    {
+      "number": 8,
+      "name": "Refresh authenticated Dashboard",
+      "result": "backend refresh checks passed; browser end-to-end not tested",
+      "mode": "current APP_USERS status/role and fail-closed refresh unit tests"
+    },
+    {
+      "number": 9,
+      "name": "Guest protected-page access",
+      "result": "passed",
+      "mode": "real local GET /dashboard returns 307 /login; backend authorization tests"
+    },
+    {
+      "number": 10,
+      "name": "Logout and login again",
+      "result": "passed with fixtures",
+      "mode": "component signOut/signIn transport mocks, retry and browser-history recovery; real session cookie lifecycle not exercised"
+    },
+    {
+      "number": 11,
+      "name": "Normal browser",
+      "result": "passed",
+      "mode": "new clean Chrome profile with no installed user extensions; original personal profile not tested"
+    },
+    {
+      "number": 12,
+      "name": "Incognito",
+      "result": "passed",
+      "mode": "isolated Chrome incognito context"
+    },
+    {
+      "number": 13,
+      "name": "API/network errors",
+      "result": "passed",
+      "mode": "rejected promises show safe alerts/toasts; no unhandled rejection; APP_USERS outage fails closed"
+    },
+    {
+      "number": 14,
+      "name": "Expired session",
+      "result": "passed with fixtures",
+      "mode": "official NextAuth JWT codec rejects expired token; unauthenticated/revoked-session backend tests; no production token tested"
+    }
+  ],
+  "limitations": [
+    "No real Google OAuth account login, production credential login, authenticated Dashboard browser refresh, or real session-cookie logout/login cycle was performed.",
+    "The original personal browser profile and the exact injecting extension or antivirus product remain unverified; user reported Incognito had not yet been tested personally.",
+    "A clean new normal browser profile and Incognito were tested locally, not the original profile with its extensions.",
+    "No Hostinger deployment, production database writes, certificate changes, or changes to the existing development server process were performed."
+  ],
+  "conclusion": "Application authentication UI is hydration-clean and tested locally. External DOM injection can still generate a development warning until the injecting browser software is addressed; warning is not hidden in application code."
+}

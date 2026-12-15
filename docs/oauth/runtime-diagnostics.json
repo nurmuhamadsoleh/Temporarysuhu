@@ -1,0 +1,32 @@
+{
+  "mode": "fixture auth configuration; real public DNS and Google discovery",
+  "exitCode": 1,
+  "diagnostics": {
+    "at": "2026-11-03T09:35:26.740Z",
+    "checks": [
+      {
+        "component": "authentication",
+        "status": "configured",
+        "code": "AUTH_CONFIG_VALID",
+        "legacyCredentialsEnabled": false
+      },
+      {
+        "component": "callback_dns",
+        "status": "failed",
+        "code": "DNS_UNAVAILABLE"
+      },
+      {
+        "component": "public_callback_dns",
+        "status": "failed",
+        "code": "DNS_NXDOMAIN"
+      },
+      {
+        "component": "google_discovery",
+        "status": "ready",
+        "code": "GOOGLE_DISCOVERY_READY"
+      }
+    ],
+    "callbackUrl": "https://temperatursuhu.bogarasatama.com/api/auth/callback/google",
+    "ready": false
+  }
+}

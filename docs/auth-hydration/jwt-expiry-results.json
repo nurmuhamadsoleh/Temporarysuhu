@@ -1,0 +1,5 @@
+{
+  "activeFixtureDecoded": true,
+  "expiredFixtureRejected": true,
+  "mode": "official NextAuth JWT codec with ephemeral fixture secret; token and secret not written or logged"
+}

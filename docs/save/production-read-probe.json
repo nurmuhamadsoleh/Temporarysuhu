@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-03T21:23:20.683Z",
+  "mode": "public GET only; no authenticated measurement writes",
+  "routes": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "connectSrc": null
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "connectSrc": "connect-src 'self'"
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200,
+      "connectSrc": null
+    }
+  ]
+}

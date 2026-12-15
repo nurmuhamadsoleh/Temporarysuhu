@@ -1,0 +1,173 @@
+{
+  "at": "2026-11-03T07:23:37.653Z",
+  "environment": "local Windows / Node production build",
+  "scenario": "valid auth configuration; database/storage/signing unavailable",
+  "routes": [
+    {
+      "route": "/",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/dashboard"
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "containsLogin": true
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/dashboard",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/login"
+    },
+    {
+      "route": "/suhu-chiller",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/login"
+    },
+    {
+      "route": "/suhu-freezer",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/login"
+    },
+    {
+      "route": "/laporan",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/login"
+    },
+    {
+      "route": "/api/health",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/api/auth/session",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/api/auth/providers",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/api/health/ready",
+      "status": 401,
+      "expected": 401,
+      "pass": true
+    },
+    {
+      "route": "/api/temperatures/chiller",
+      "status": 401,
+      "expected": 401,
+      "pass": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "at": "2026-11-03T07:23:39.970Z",
+      "event": "startup_check",
+      "component": "authentication",
+      "status": "configured",
+      "severity": "INFO",
+      "errorCode": "AUTH_CONFIG_VALID",
+      "category": "CONFIGURATION",
+      "message": "Authentication configuration: configured",
+      "runtime": {
+        "environment": "production",
+        "node": "v22.22.3",
+        "platform": "win32"
+      },
+      "fields": []
+    },
+    {
+      "at": "2026-11-03T07:23:39.974Z",
+      "event": "startup_check",
+      "component": "google_sheets",
+      "status": "unavailable",
+      "severity": "WARNING",
+      "errorCode": "DATABASE_CONFIG_INVALID",
+      "category": "CONFIGURATION",
+      "message": "Google Sheets: unavailable",
+      "runtime": {
+        "environment": "production",
+        "node": "v22.22.3",
+        "platform": "win32"
+      },
+      "fields": [
+        "GOOGLE_SPREADSHEET_ID",
+        "GOOGLE_SERVICE_ACCOUNT_EMAIL",
+        "GOOGLE_PRIVATE_KEY"
+      ]
+    },
+    {
+      "at": "2026-11-03T07:23:39.976Z",
+      "event": "startup_check",
+      "component": "private_storage",
+      "status": "unavailable",
+      "severity": "WARNING",
+      "errorCode": "STORAGE_CONFIG_INVALID",
+      "category": "CONFIGURATION",
+      "message": "Private storage: unavailable",
+      "runtime": {
+        "environment": "production",
+        "node": "v22.22.3",
+        "platform": "win32"
+      },
+      "fields": [
+        "PRIVATE_STORAGE_PATH",
+        "STORAGE_PERSISTENCE_CONFIRMED"
+      ]
+    },
+    {
+      "at": "2026-11-03T07:23:39.979Z",
+      "event": "startup_check",
+      "component": "pdf_signing",
+      "status": "unavailable",
+      "severity": "WARNING",
+      "errorCode": "SIGNING_CONFIG_INVALID",
+      "category": "CONFIGURATION",
+      "message": "Certificate PDF signing: unavailable",
+      "runtime": {
+        "environment": "production",
+        "node": "v22.22.3",
+        "platform": "win32"
+      },
+      "fields": [
+        "PDF_SIGNING_P12_PATH",
+        "PDF_SIGNING_P12_PASSWORD"
+      ]
+    },
+    {
+      "at": "2026-11-03T07:23:39.982Z",
+      "event": "startup_ready",
+      "code": "AUTH_READY_DEPENDENCIES_LAZY"
+    }
+  ],
+  "fatalAuthCheck": {
+    "exitCode": 1,
+    "rejected": true,
+    "fieldsReported": true,
+    "criticalReported": true,
+    "secretLeaked": false
+  }
+}

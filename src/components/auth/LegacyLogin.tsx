@@ -1,32 +1,53 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 export function LegacyLogin() {
+  const inFlight = useRef(false);
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     router = useRouter();
+  useEffect(() => {
+    const restored = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      inFlight.current = false;
+      setBusy(false);
+      setError("");
+    };
+    window.addEventListener("pageshow", restored);
+    return () => window.removeEventListener("pageshow", restored);
+  }, []);
   return (
     <form
       onSubmit={async (e) => {
         e.preventDefault();
+        if (inFlight.current) return;
+        inFlight.current = true;
+        setError("");
         setBusy(true);
         const f = new FormData(e.currentTarget);
+        let navigating = false;
         try {
           const r = await signIn("credentials", {
             email: f.get("email"),
             password: f.get("password"),
             redirect: false,
           });
-          if (r?.error)
+          if (!r?.ok || r.error)
             setError(
               "Akun tidak dapat masuk. Gunakan Google atau hubungi administrator.",
             );
-          else router.push("/auth/continue");
+          else {
+            router.replace("/auth/continue");
+            navigating = true;
+          }
         } catch {
           setError("Layanan login belum tersedia.");
         } finally {
-          setBusy(false);
+          if (!navigating) {
+            inFlight.current = false;
+            setBusy(false);
+          }
         }
       }}
     >
@@ -49,7 +70,7 @@ export function LegacyLogin() {
           {error}
         </p>
       )}
-      <button className="btn primary w-full" disabled={busy}>
+      <button className="btn primary w-full" disabled={busy} aria-busy={busy}>
         {busy ? "Memverifikasi…" : "Masuk akun lama"}
       </button>
     </form>

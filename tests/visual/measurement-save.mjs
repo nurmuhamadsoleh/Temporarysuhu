@@ -589,6 +589,45 @@ try {
   await page.waitForFunction(
     () => !document.querySelector("fieldset").disabled,
   );
+  for (let number = 1; number <= 6; number++) {
+    const input = page.getByLabel("Suhu Freezer " + number, { exact: true });
+    const card = page.locator(".temperature-input-card").filter({ has: input });
+    assert.equal(await input.getAttribute("min"), null);
+    assert.equal(await input.getAttribute("max"), null);
+    for (const text of ["-1", "-18.5", "-22", "-66", "-70", "-0,01"]) {
+      await input.fill(text);
+      await input.blur();
+      await page.waitForFunction(
+        (id) =>
+          document.getElementById(id).getAttribute("aria-invalid") === "false",
+        await input.getAttribute("id"),
+      );
+      assert.equal(await input.inputValue(), text);
+    }
+    for (const text of ["0", "5", "22", "abc"]) {
+      await input.fill(text);
+      await input.blur();
+      const alert = card
+        .getByRole("alert")
+        .filter({
+          hasText: "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
+        });
+      await alert.waitFor();
+      assert.equal(
+        await alert.innerText(),
+        "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
+      );
+    }
+    await input.fill("-18.5");
+    await input.blur();
+  }
+  result.freezerNegativeValidation = {
+    devices: 6,
+    validCasesPerDevice: 6,
+    invalidCasesPerDevice: 4,
+    noMinMaxAttributes: true,
+    sameErrorMessage: true,
+  };
   await page
     .getByRole("button", { name: "Daftarkan perangkat", exact: true })
     .click();
