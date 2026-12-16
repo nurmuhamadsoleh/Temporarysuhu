@@ -374,12 +374,8 @@ export function MeasurementForm({
         setSessionExpired(false);
         try {
           let signatureId = editing?.signatureId;
-          let numeric = fields.values.map((v, index) => {
-            const parsed = parseTemperatureText(
-              String(v ?? ""),
-              kind,
-              fields.deviceEntries[index]?.number ?? index + 1,
-            );
+          let numeric = fields.values.map((v) => {
+            const parsed = parseTemperatureText(String(v ?? ""), kind);
             if (!parsed.valid) throw new Error(parsed.message);
             return parsed.value;
           });
@@ -724,12 +720,8 @@ export function MeasurementForm({
               <h3>Pembacaan suhu</h3>
               <span>
                 {
-                  values.filter((v, index) => {
-                    const parsed = parseTemperatureText(
-                      String(v ?? ""),
-                      kind,
-                      entries[index]?.number ?? index + 1,
-                    );
+                  values.filter((v) => {
+                    const parsed = parseTemperatureText(String(v ?? ""), kind);
                     return parsed.valid && parsed.value !== null;
                   }).length
                 }

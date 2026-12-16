@@ -476,7 +476,7 @@ it("keeps historical Freezer readings unassessed under their original null polic
   const body = measurementSchema("freezer").parse({
     ...input(),
     date: "2026-11-01",
-    values: [-13.5, -18, -9.9, -7.9],
+    values: [-13.5, -17, -9.9, -7.9],
     devices: Array.from({ length: 4 }, emptyDeviceInput),
   });
   const record = await createTemperatureRecord(
@@ -495,11 +495,11 @@ it("keeps historical Freezer readings unassessed under their original null polic
       chiller: DEFAULT_TEMPERATURE_POLICY.chiller,
       freezer: DEFAULT_TEMPERATURE_POLICY.freezer,
     },
-    old.version,
+    record.policyVersion!,
     { ...actor, role: "SUPER_ADMIN" },
   );
   const historical = (await getRecords("freezer"))[0];
-  expect(historical.policyVersion).toBe(old.version);
+  expect(historical.policyVersion).toBe(record.policyVersion);
   expect(historical.deviceStates).toEqual(record.deviceStates);
   expect(tables["Suhu Freezer"][1]).toEqual(original);
   expect(
@@ -608,6 +608,88 @@ function dynamicFreezer(
     })),
   });
 }
+it("saves and edits the freezer normal band under an existing SOP and reads earlier snapshots", async () => {
+  const suppliedPolicy = {
+    version: "existing-freezer-sop",
+    bounds: {
+      chiller: DEFAULT_TEMPERATURE_POLICY.chiller,
+      freezer: { min: -18, max: -10, warningMax: -8 },
+    },
+  };
+  tables.APP_CONFIG.push([
+    "TEMPERATURE_POLICY",
+    JSON.stringify(suppliedPolicy),
+  ]);
+  const admin = { ...actor, role: "SUPER_ADMIN" as const };
+  existingFreezerSix();
+  const seventh = await registerTemperatureDevice(
+    "freezer",
+    crypto.randomUUID(),
+    admin,
+    7,
+  );
+  const refs = [
+    ...Array.from({ length: 6 }, (_, i) => ({
+      id: "default-freezer-" + (i + 1),
+      number: i + 1,
+    })),
+    { id: seventh.id, number: 7 },
+  ];
+  const policy = await getTemperaturePolicy();
+  const body = {
+    ...dynamicFreezer([-20, -19, -19, -19.5, -18, -20, -19], refs),
+    devices: refs.map(emptyDeviceInput),
+    policyVersion: policy.version,
+  };
+  const abnormal = { ...body, values: [-20.1, ...body.values.slice(1)] };
+  await expect(
+    createTemperatureRecord("freezer", abnormal, actor, "normal-band", "hash"),
+  ).rejects.toMatchObject({
+    status: 400,
+    message: expect.stringContaining(
+      "freezer 1: Keterangan / tindakan korektif wajib diisi",
+    ),
+  });
+  const saved = await createTemperatureRecord(
+    "freezer",
+    body,
+    actor,
+    "normal-band",
+    "hash",
+  );
+  expect(saved.deviceStates?.map((d) => d.temperatureStatus)).toEqual(
+    refs.map(() => "NORMAL"),
+  );
+  expect(await getCorrections()).toEqual([]);
+
+  // Simulate a row saved by the previous release under the original policy.
+  const manifest = tables.TEMPERATURE_DEVICE_STATES[1];
+  manifest[3] = suppliedPolicy.version;
+  manifest[4] = JSON.stringify({
+    ...suppliedPolicy.bounds,
+    version: suppliedPolicy.version,
+  });
+  for (const reading of tables.TEMPERATURE_READINGS.slice(1)) {
+    reading[12] = suppliedPolicy.version;
+    if (Number(reading[5]) < -18) reading[6] = "LOW_TEMPERATURE";
+  }
+  const [historical] = await getRecords("freezer");
+  expect(historical.deviceStates?.[1].temperatureStatus).toBe(
+    "LOW_TEMPERATURE",
+  );
+  const updated = await updateTemperatureRecord(
+    "freezer",
+    historical.id,
+    { ...body, version: historical.updatedAt },
+    actor,
+  );
+  const [reloaded] = await getRecords("freezer");
+  expect(reloaded.values).toEqual(body.values);
+  expect(reloaded.policyVersion).toBe(policy.version);
+  expect(reloaded.deviceStates?.at(-1)?.temperatureStatus).toBe("NORMAL");
+  expect(reloaded.deviceStates).toEqual(updated.deviceStates);
+});
+
 it("reads six Chillers and five Freezers, registers a permanent sixth device once, and never reuses deactivated numbers", async () => {
   const initial = await getTemperatureDevices();
   expect(initial.filter((d) => d.kind === "chiller")).toHaveLength(6);
@@ -1042,7 +1124,7 @@ it("keeps stored active Freezer 6 visible despite the new five-device default", 
 it.each([1, 2, 3, 4, 5, 6])(
   "creates and updates negative temperatures outside old bounds for Freezer %i",
   async (number) => {
-    for (const value of [-1, -18.5, -22, -66, -70, -0.01]) {
+    for (const value of [0, -1, -18.5, -22, -66, -70, -0.01]) {
       const values = Array.from({ length: 6 }, () => -18.5);
       values[number - 1] = value;
       const body = dynamicFreezer(values);

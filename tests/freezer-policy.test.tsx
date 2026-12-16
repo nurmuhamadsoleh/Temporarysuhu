@@ -25,8 +25,8 @@ vi.mock("@/lib/server/storage", () => ({ getFile: vi.fn() }));
 import { generateControlPdf } from "@/lib/server/control-pdf";
 const cases = [
   [-22, "LOW_TEMPERATURE", "#2563EB"],
-  [-20, "LOW_TEMPERATURE", "#2563EB"],
-  [-18.1, "LOW_TEMPERATURE", "#2563EB"],
+  [-20, "NORMAL", "#16A34A"],
+  [-18.1, "NORMAL", "#16A34A"],
   [-18, "NORMAL", "#16A34A"],
   [-15.5, "NORMAL", "#16A34A"],
   [-14, "NORMAL", "#16A34A"],
@@ -137,7 +137,7 @@ describe("Initial Freezer SOP", () => {
     });
   });
   it("uses the same status colors, Celsius coordinates and straight lines in PDF scenes and generated PDF", async () => {
-    const values = [-18.1, -13.5, -9.9, -7.9];
+    const values = [-20.1, -13.5, -9.9, -7.9];
     const records = values.map((v, i) => {
       const row = fixtureRecord("freezer", {
         values: [v, -13.5, -13.5, -13.5],

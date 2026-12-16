@@ -57,11 +57,7 @@ export function DynamicTemperatureForm({
             name={`values.${index}`}
             rules={{
               validate: (value) => {
-                const result = parseTemperatureText(
-                  String(value ?? ""),
-                  kind,
-                  device.number,
-                );
+                const result = parseTemperatureText(String(value ?? ""), kind);
                 return result.valid || result.message;
               },
             }}
@@ -69,7 +65,6 @@ export function DynamicTemperatureForm({
               const parsed = parseTemperatureText(
                   String(field.value ?? ""),
                   kind,
-                  device.number,
                 ),
                 value = parsed.valid ? parsed.value : null;
               return (
@@ -88,7 +83,7 @@ export function DynamicTemperatureForm({
                     if (
                       kind === "freezer" &&
                       fieldState.error &&
-                      parseTemperatureText(text, kind, device.number).valid
+                      parseTemperatureText(text, kind).valid
                     )
                       void trigger(`values.${index}`);
                   }}
@@ -133,6 +128,7 @@ export function DynamicTemperatureForm({
                     type={kind}
                     policy={policy}
                     control={control}
+                    trigger={trigger}
                     disabled={disabled}
                   />
                   {canManage &&

@@ -326,10 +326,36 @@ try {
         .locator(".ant-select-dropdown:visible")
         .getByText("Perbaikan", { exact: true })
         .click();
+      await first.fill("-21");
+      await doubleSubmit(page);
+      const correctionError = card.getByText(
+        "Keterangan / tindakan korektif wajib diisi",
+        { exact: true },
+      );
+      await correctionError.waitFor();
+      await first.fill("-19");
+      await correctionError.waitFor({ state: "hidden" });
+      await card.getByText("NORMAL", { exact: true }).waitFor();
+      assert.equal(await page.locator("#freezer-1-action").inputValue(), "");
+      assert.equal(
+        await card
+          .locator('label[for="freezer-1-action"].ant-form-item-required')
+          .count(),
+        0,
+      );
+      await first.fill("-21");
+      await page.locator("#freezer-1-action").fill("TEST ONLY retained note");
+      await first.fill("-19");
+      await card.getByText("NORMAL", { exact: true }).waitFor();
+      assert.equal(
+        await page.locator("#freezer-1-action").inputValue(),
+        "TEST ONLY retained note",
+      );
+      await page.locator("#freezer-1-action").clear();
       const boundaryCases = [
         ["-22", "LOW TEMPERATURE", "rgb(37, 99, 235)"],
-        ["-20", "LOW TEMPERATURE", "rgb(37, 99, 235)"],
-        ["-18.1", "LOW TEMPERATURE", "rgb(37, 99, 235)"],
+        ["-20", "NORMAL", "rgb(22, 163, 74)"],
+        ["-18.1", "NORMAL", "rgb(22, 163, 74)"],
         ["-18", "NORMAL", "rgb(22, 163, 74)"],
         ["-15,5", "NORMAL", "rgb(22, 163, 74)"],
         ["-10", "NORMAL", "rgb(22, 163, 74)"],
@@ -589,12 +615,12 @@ try {
   await page.waitForFunction(
     () => !document.querySelector("fieldset").disabled,
   );
-  for (let number = 1; number <= 6; number++) {
+  for (let number = 1; number <= 7; number++) {
     const input = page.getByLabel("Suhu Freezer " + number, { exact: true });
     const card = page.locator(".temperature-input-card").filter({ has: input });
     assert.equal(await input.getAttribute("min"), null);
     assert.equal(await input.getAttribute("max"), null);
-    for (const text of ["-1", "-18.5", "-22", "-66", "-70", "-0,01"]) {
+    for (const text of ["0", "-1", "-18.5", "-22", "-66", "-70", "-0,01"]) {
       await input.fill(text);
       await input.blur();
       await page.waitForFunction(
@@ -604,27 +630,25 @@ try {
       );
       assert.equal(await input.inputValue(), text);
     }
-    for (const text of ["0", "5", "22", "abc"]) {
+    for (const text of ["5", "22", "abc"]) {
       await input.fill(text);
       await input.blur();
-      const alert = card
-        .getByRole("alert")
-        .filter({
-          hasText: "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
-        });
+      const alert = card.getByRole("alert").filter({
+        hasText: "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
+      });
       await alert.waitFor();
       assert.equal(
         await alert.innerText(),
-        "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
+        "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
       );
     }
     await input.fill("-18.5");
     await input.blur();
   }
   result.freezerNegativeValidation = {
-    devices: 6,
-    validCasesPerDevice: 6,
-    invalidCasesPerDevice: 4,
+    devices: 7,
+    validCasesPerDevice: 7,
+    invalidCasesPerDevice: 3,
     noMinMaxAttributes: true,
     sameErrorMessage: true,
   };
@@ -650,7 +674,7 @@ try {
   for (let i = 1; i <= 7; i++)
     await page
       .getByLabel("Suhu Freezer " + i, { exact: true })
-      .fill(i === 7 ? "-13,5" : "-15.5");
+      .fill(i === 7 ? "-19,5" : i === 2 || i === 3 ? "-19" : "-20");
   await draw(page);
   const savedResponse = page.waitForResponse(
     (response) =>
@@ -669,7 +693,11 @@ try {
     state.saves.at(-1).body.deviceRefs[6].id,
     state.registrations[1].id,
   );
-  assert.equal(state.saves.at(-1).body.values[6], -13.5);
+  assert.deepEqual(
+    state.saves.at(-1).body.values,
+    [-20, -19, -19, -20, -20, -20, -19.5],
+  );
+  assert.ok(state.saves.at(-1).body.devices.every((d) => !d.correctiveAction));
   await add.click();
   for (let i = 1; i <= 8; i++)
     await page

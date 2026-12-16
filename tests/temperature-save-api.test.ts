@@ -181,8 +181,8 @@ it.each(["chiller", "freezer"])(
   },
 );
 
-it.each([1, 2, 3, 4, 5, 6])(
-  "checks negative-only validation for Freezer %i on both POST and PATCH",
+it.each([1, 2, 3, 4, 5, 6, 7])(
+  "checks non-positive validation for Freezer %i on both POST and PATCH",
   async (number) => {
     const template = request("freezer", [-18.5, -18.5, -18.5, -18.5]);
     const original = await template.json();
@@ -190,7 +190,7 @@ it.each([1, 2, 3, 4, 5, 6])(
       for (const value of [-1, -18.5, -22, -66, -70, 0, 5, 22, "abc"]) {
         m.create.mockClear();
         m.update.mockClear();
-        const values: unknown[] = Array.from({ length: 6 }, () => -18.5);
+        const values: unknown[] = Array.from({ length: 7 }, () => -18.5);
         values[number - 1] = value;
         const payload = {
           ...original,
@@ -214,14 +214,14 @@ it.each([1, 2, 3, 4, 5, 6])(
                   id: "fixture-record",
                 }),
               });
-        const valid = typeof value === "number" && value < 0;
+        const valid = typeof value === "number" && value <= 0;
         expect(res.status).toBe(valid ? (method === "POST" ? 201 : 200) : 400);
         const fn = method === "POST" ? m.create : m.update;
         if (valid) expect(fn).toHaveBeenCalledOnce();
         else {
           expect(fn).not.toHaveBeenCalled();
           expect((await res.json()).message).toContain(
-            "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
+            "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
           );
         }
       }

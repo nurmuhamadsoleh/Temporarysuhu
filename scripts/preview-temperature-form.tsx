@@ -21,7 +21,7 @@ function Fixture() {
     -0.1,
     null,
   ]);
-  const { control } = useForm<MeasurementFields>({
+  const { control, trigger } = useForm<MeasurementFields>({
     defaultValues: {
       date: "2026-11-02",
       time: "03:00",
@@ -69,6 +69,7 @@ function Fixture() {
                 value={value}
                 policy={DEFAULT_TEMPERATURE_POLICY}
                 control={control}
+                trigger={trigger}
                 disabled={false}
               />
             </TemperatureVerticalSlider>

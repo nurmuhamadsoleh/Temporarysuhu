@@ -1,6 +1,12 @@
 "use client";
 import { Form, Input, Select } from "antd";
-import { Controller, type Control } from "react-hook-form";
+import { useEffect } from "react";
+import {
+  Controller,
+  useController,
+  type Control,
+  type UseFormTrigger,
+} from "react-hook-form";
 import {
   actionStatusLabels,
   actionStatuses,
@@ -24,6 +30,7 @@ export function DeviceCorrectionFields({
   type,
   policy,
   control,
+  trigger,
   disabled,
 }: {
   index: number;
@@ -32,42 +39,54 @@ export function DeviceCorrectionFields({
   type: Kind;
   policy: TemperaturePolicy;
   control: Control<MeasurementFields>;
+  trigger: UseFormTrigger<MeasurementFields>;
   disabled: boolean;
 }) {
-  const status = getTemperatureStatus(type, value, policy),
-    prefix = `${type}-${deviceNumber ?? index + 1}`;
+  const { requiresCorrectiveAction } = getTemperatureStatus(
+    type,
+    value,
+    policy,
+  );
+  const prefix = `${type}-${deviceNumber ?? index + 1}`;
+  const name = `devices.${index}.correctiveAction` as const;
+  const { field, fieldState } = useController({
+    control,
+    name,
+    rules: {
+      validate: (text) =>
+        !requiresCorrectiveAction ||
+        !!text.trim() ||
+        "Keterangan / tindakan korektif wajib diisi",
+    },
+  });
+  const error = fieldState.error;
+  useEffect(() => {
+    if (type === "freezer" && !requiresCorrectiveAction && error)
+      void trigger(name);
+  }, [type, requiresCorrectiveAction, error, trigger, name]);
+  const visibleError =
+    type === "freezer" && !requiresCorrectiveAction ? undefined : error;
+
   return (
     <div className="device-correction-fields">
       <Form component={false} layout="vertical">
         <h4>Koreksi / Tindakan Korektif</h4>
-        <Controller
-          control={control}
-          name={`devices.${index}.correctiveAction`}
-          rules={{
-            validate: (v) =>
-              !status.requiresCorrectiveAction ||
-              !!v.trim() ||
-              "Keterangan / tindakan korektif wajib diisi",
-          }}
-          render={({ field, fieldState }) => (
-            <Form.Item
-              label="Keterangan / Tindakan Korektif"
-              htmlFor={`${prefix}-action`}
-              required={status.requiresCorrectiveAction}
-              validateStatus={fieldState.error ? "error" : undefined}
-              help={fieldState.error?.message}
-            >
-              <Input.TextArea
-                {...field}
-                id={`${prefix}-action`}
-                disabled={disabled}
-                rows={3}
-                maxLength={2000}
-                placeholder="Jelaskan kondisi perangkat atau tindakan perbaikan yang dilakukan."
-              />
-            </Form.Item>
-          )}
-        />
+        <Form.Item
+          label="Keterangan / Tindakan Korektif"
+          htmlFor={`${prefix}-action`}
+          required={requiresCorrectiveAction}
+          validateStatus={visibleError ? "error" : undefined}
+          help={visibleError?.message}
+        >
+          <Input.TextArea
+            {...field}
+            id={`${prefix}-action`}
+            disabled={disabled}
+            rows={3}
+            maxLength={2000}
+            placeholder="Jelaskan kondisi perangkat atau tindakan perbaikan yang dilakukan."
+          />
+        </Form.Item>
         <Controller
           control={control}
           name={`devices.${index}.performedBy`}
