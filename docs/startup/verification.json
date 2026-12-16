@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-03",
+  "environment": "Windows local; Node 22.22.3; Next 16.4.3; standard Webpack production build",
+  "npmCi": { "exitCode": 0, "lockfileChanged": false },
+  "typecheck": { "exitCode": 0 },
+  "lint": { "exitCode": 0 },
+  "tests": { "exitCode": 0, "filesPassed": 36, "testsPassed": 226 },
+  "productionBuild": { "exitCode": 0, "mode": "webpack" },
+  "productionLauncherSmoke": "passed; see local-production-smoke.json",
+  "directStartAuthValidation": "passed fail-closed check; see direct-start-auth-failure.json",
+  "googleSheetsReadOnlyCheck": { "verified": false, "errorCode": "GOOGLE_SHEETS_UNAVAILABLE", "writesPerformed": false },
+  "publicProduction": { "verified": false, "errorCode": "ENOTFOUND" },
+  "hostingerDeploymentPerformed": false,
+  "realGoogleOAuthVerified": false,
+  "linuxRuntimeVerified": false,
+  "historicalDataModified": false
+}

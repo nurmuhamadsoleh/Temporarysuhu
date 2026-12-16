@@ -1,0 +1,113 @@
+{
+  "at": "2026-11-12T05:30:46.826Z",
+  "defaults": {
+    "chiller": 6,
+    "freezer": 5
+  },
+  "missingMeasurementReason": {
+    "uiRemoved": true,
+    "requiredValidationRemoved": true,
+    "historicalReadCompatibility": true,
+    "oldPayloadCompatibility": true
+  },
+  "emptyTemperatures": {
+    "storedAs": null,
+    "status": "UNFILLED",
+    "requiresReason": false,
+    "requiresAutomaticAction": false,
+    "minimumFilledReadings": 1
+  },
+  "deviceCompatibility": {
+    "stableExistingChiller6Identity": true,
+    "preserveRegisteredFreezer6": true,
+    "dynamicDevices": true,
+    "legacyColumnsUnchanged": true
+  },
+  "policyBoundsChanged": false,
+  "databaseMigrationRequired": false,
+  "databaseHistoricalWrites": false,
+  "environmentChanges": false,
+  "dependencyChanges": false,
+  "tests": {
+    "files": 48,
+    "passed": 403,
+    "command": "npm run test --if-present -- --maxWorkers=1 --testTimeout=20000 --hookTimeout=30000",
+    "initialRun": "Four outdated expectations updated; two unrelated timeout failures passed on serial rerun; no tests disabled."
+  },
+  "checks": {
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0
+  },
+  "browser": {
+    "passed": true,
+    "evidence": "browser-results.json",
+    "viewports": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "usesIsolatedFixtures": true,
+    "productionCss": true
+  },
+  "externalLimits": {
+    "hostingerDeployed": false,
+    "realGoogleLoginTested": false,
+    "productionSheetsWritesTested": false
+  },
+  "files": [
+    {
+      "file": "src/lib/devices.ts",
+      "sha256": "4e796c1c209403d3ae26107c922092fdb76e33af167a39578a3c5daba841a176"
+    },
+    {
+      "file": "src/lib/domain.ts",
+      "sha256": "ce0938983e194dc8db6ec211fa439f19a79816820b7a9340ff621c4054e7f552"
+    },
+    {
+      "file": "src/lib/temperature-policy.ts",
+      "sha256": "326ca4d660ddafca5819cff54a34fdc57d668d529372962bd3b2c63c767b4d5e"
+    },
+    {
+      "file": "src/lib/server/sheets.ts",
+      "sha256": "eb881213bf8dd2515a304539f525330e83d57432b018f5f20896c385118945bd"
+    },
+    {
+      "file": "src/components/temperature/DeviceCorrectionFields.tsx",
+      "sha256": "5da13b517d53088e3b75f885cfeb154cb1a44a34466a68d9347e4b9d1d93eff5"
+    },
+    {
+      "file": "src/components/temperature/DynamicTemperatureForm.tsx",
+      "sha256": "1e3f604fd013181ae6e72f236e8f865bde0ba2baa1517442ffaa4170fe9126a6"
+    },
+    {
+      "file": "src/components/temperature/MeasurementForm.tsx",
+      "sha256": "00f4b0e9e3fa5b1613282e83874ddd9956f1bfeb6d15602d09db5105f3c8e7e8"
+    },
+    {
+      "file": "tests/domain.test.ts",
+      "sha256": "a0d82f1ee01fbdf82729945cb921cb868adfa7bf845fa15b1a56269fc7e94fc4"
+    },
+    {
+      "file": "tests/temperature-input.test.tsx",
+      "sha256": "5ac08581f82df48d198ae8f0c226fea9141516211928965ccd8587052adb801f"
+    },
+    {
+      "file": "tests/temperature-policy.test.ts",
+      "sha256": "84d8705961306ff03591e7e035aae35924e95de3733c17654efb01dfa7b92874"
+    },
+    {
+      "file": "tests/temperature-save-api.test.ts",
+      "sha256": "f95e7c5bacf1debd1fb8d295954bf7b8cd0bd6a7104b07cc0dd32008a2174b48"
+    },
+    {
+      "file": "tests/temperature-workflow.test.ts",
+      "sha256": "aadbe3821f3eae01d519cf85afd07df4e5282b3695c780ed8966e216779cf3ea"
+    },
+    {
+      "file": "tests/visual/measurement-save.mjs",
+      "sha256": "ee449b78731752df522db7abfb5374999c127a719829c3cf591d41d5bec7e83e"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pages": 3,
+  "checks": {
+    "device7": true,
+    "decimal_reading": true,
+    "operator_full_name": true,
+    "corrective_action": true,
+    "action_status": true,
+    "no_internal_record_label": true,
+    "landscape": true
+  },
+  "passed": true,
+  "mode": "QA fixture PDF from the existing application generator; no operational data"
+}

@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-03T16:46:32.259Z",
+  "origin": "https://temperatursuhu.bogarasatama.com",
+  "checks": [
+    {
+      "route": "/api/health",
+      "status": 500,
+      "server": "LiteSpeed",
+      "bodyLength": 21,
+      "plainInternalError": true
+    },
+    {
+      "route": "/login",
+      "status": 500,
+      "server": "LiteSpeed",
+      "bodyLength": 21,
+      "plainInternalError": true
+    },
+    {
+      "route": "/auth/error",
+      "status": 500,
+      "server": "LiteSpeed",
+      "bodyLength": 21,
+      "plainInternalError": true
+    }
+  ]
+}

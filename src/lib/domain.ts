@@ -63,7 +63,21 @@ export const dateSchema = z
 export const timeSchema = z
   .string()
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Jam tidak valid");
-export function temperatureValueSchema(kind: Kind) {
+export const FREEZER_NEGATIVE_ERROR =
+  "Suhu freezer harus berupa angka di bawah 0 \u00b0C.";
+export const isNegativeFreezerField = (kind: Kind, deviceNumber: number) =>
+  kind === "freezer" && deviceNumber >= 1 && deviceNumber <= 6;
+export const normalizeTemperatureValue = (
+  kind: Kind,
+  value: number,
+  deviceNumber: number,
+) => (isNegativeFreezerField(kind, deviceNumber) ? value : normalize(value));
+export function temperatureValueSchema(kind: Kind, deviceNumber = 1) {
+  if (isNegativeFreezerField(kind, deviceNumber))
+    return z
+      .number({ error: FREEZER_NEGATIVE_ERROR })
+      .finite({ error: FREEZER_NEGATIVE_ERROR })
+      .lt(0, { error: FREEZER_NEGATIVE_ERROR });
   return z
     .number()
     .finite()
@@ -80,10 +94,7 @@ export function measurementSchema(kind: Kind) {
     .object({
       date: dateSchema,
       time: timeSchema,
-      values: z
-        .array(temperatureValueSchema(kind).nullable())
-        .min(1)
-        .max(MAX_MEASUREMENT_DEVICES),
+      values: z.array(z.unknown()).min(1).max(MAX_MEASUREMENT_DEVICES),
       devices: z
         .array(deviceInputSchema)
         .max(MAX_MEASUREMENT_DEVICES)
@@ -110,6 +121,17 @@ export function measurementSchema(kind: Kind) {
     })
     .strict()
     .superRefine((input, ctx) => {
+      input.values.forEach((value, index) => {
+        const result = temperatureValueSchema(
+          kind,
+          input.deviceRefs?.[index]?.number ?? index + 1,
+        )
+          .nullable()
+          .safeParse(value);
+        if (!result.success)
+          for (const issue of result.error.issues)
+            ctx.addIssue({ ...issue, path: ["values", index, ...issue.path] });
+      });
       if (
         !input.deviceRefs &&
         input.values.length !== LEGACY_DEVICE_COUNTS[kind]
@@ -149,7 +171,18 @@ export function measurementSchema(kind: Kind) {
           message:
             "Isi minimal satu pembacaan suhu untuk menyimpan pengukuran.",
         });
-    });
+    })
+    .transform((input) => ({
+      ...input,
+      values: input.values.map((value, index) =>
+        temperatureValueSchema(
+          kind,
+          input.deviceRefs?.[index]?.number ?? index + 1,
+        )
+          .nullable()
+          .parse(value),
+      ),
+    }));
 }
 export type MeasurementInput = z.infer<ReturnType<typeof measurementSchema>>;
 export type Measurement = MeasurementInput & {

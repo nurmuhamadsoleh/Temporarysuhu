@@ -1,0 +1,96 @@
+{
+  "at": "2026-11-03T16:46:10.146Z",
+  "phase": "hybrid",
+  "mode": "isolated local production build, TEST ONLY TLS and OAuth fixture client, no real Google approval or database writes",
+  "requests": [
+    {
+      "path": "/api/auth/providers",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/signin/google",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/providers",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/signin/google",
+      "status": 503
+    },
+    {
+      "path": "/api/auth/providers",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/csrf",
+      "status": 200
+    }
+  ],
+  "runtimeErrorCount": 0,
+  "cspViolationCount": 0,
+  "oauth": {
+    "origin": "https://accounts.google.com",
+    "path": "/o/oauth2/v2/auth",
+    "redirectUri": "https://temperatursuhu.bogarasatama.com/api/auth/callback/google",
+    "responseType": "code",
+    "scope": "openid email profile",
+    "statePresent": true,
+    "pkceMethod": "S256",
+    "pkcePresent": true,
+    "noncePresent": true
+  },
+  "consoleErrorsBeforeSignIn": 0,
+  "secureStateCookies": true,
+  "registrationReady": true,
+  "clientFailureVisible": "Autentikasi belum tersedia. Silakan coba lagi.",
+  "clientFailureRecovered": true,
+  "errorPages": [
+    {
+      "width": 390,
+      "status": 200,
+      "errorVisible": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "status": 200,
+      "errorVisible": true,
+      "overflow": false
+    }
+  ],
+  "apiError": {
+    "status": 302,
+    "path": "/auth/error"
+  },
+  "deniedCallback": {
+    "status": 302,
+    "initialPath": "/api/auth/error",
+    "path": "/auth/error",
+    "redirectCount": 4
+  },
+  "deniedCallbackNoSession": true,
+  "stalledAttemptRecovery": true,
+  "sanitizedServerEvents": [
+    {
+      "at": "2026-11-03T16:46:34.210Z",
+      "event": "auth_error",
+      "code": "OAUTH_CALLBACK_HANDLER_ERROR"
+    },
+    {
+      "at": "2026-11-03T16:46:34.211Z",
+      "event": "auth_error",
+      "code": "OAUTH_CALLBACK_ERROR"
+    }
+  ],
+  "pass": true
+}

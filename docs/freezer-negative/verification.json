@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-10T09:10:21.630Z",
+  "scope": {
+    "kind": "freezer",
+    "deviceNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "usesDeviceNumberNotArrayIndex": true,
+    "unchanged": [
+      "Chiller validation",
+      "Freezer devices 7 and above",
+      "SOP thresholds",
+      "nullable fields and all-null-session policy",
+      "authentication and authorization",
+      "database schema and historical data"
+    ]
+  },
+  "validation": {
+    "rule": "finite number < 0",
+    "message": "Suhu freezer harus berupa angka di bawah 0 °C.",
+    "acceptedExamples": [
+      -1,
+      -18.5,
+      -22,
+      -66,
+      -70,
+      -0.01
+    ],
+    "rejectedExamples": [
+      0,
+      5,
+      22,
+      "abc",
+      "NaN",
+      "Infinity"
+    ],
+    "preservesNegativeDecimalValue": true,
+    "commaAndDot": true,
+    "clientMinMaxAttributes": false
+  },
+  "tests": {
+    "files": 49,
+    "passed": 424,
+    "exitCode": 0,
+    "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=1 --testTimeout=20000 --hookTimeout=30000",
+    "postAndPatchValidation": true,
+    "createUpdateReadBackPerDevice": true
+  },
+  "checks": {
+    "tests": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0
+  },
+  "browser": {
+    "passed": true,
+    "details": {
+      "devices": 6,
+      "validCasesPerDevice": 6,
+      "invalidCasesPerDevice": 4,
+      "noMinMaxAttributes": true,
+      "sameErrorMessage": true
+    },
+    "evidence": "browser-results.json",
+    "isolatedFixtures": true
+  },
+  "migrationRequired": false,
+  "environmentChanges": false,
+  "dependencyChanges": false,
+  "productionDeploymentVerified": false,
+  "liveGoogleSheetsWrites": false,
+  "files": [
+    {
+      "file": "src/lib/domain.ts",
+      "sha256": "462e0f2953640f47326a395e5f44bfc11984996b244b1e2b6583a1675eae0147"
+    },
+    {
+      "file": "src/lib/temperature-input.ts",
+      "sha256": "1eb5d4d457f11b591bbbf538452b6016d087f5a90358c1620921a2e392470e69"
+    },
+    {
+      "file": "src/lib/server/sheets.ts",
+      "sha256": "f0b9ff2884fad48b2926532a963edb4e3b0a681a8492fe4ccd7a5319064ad275"
+    },
+    {
+      "file": "src/components/temperature/DynamicTemperatureForm.tsx",
+      "sha256": "ea03e8d16c0518ff910eec40e7cf1ccd248612c2282b9c3e108e6065d8fe994e"
+    },
+    {
+      "file": "src/components/temperature/MeasurementForm.tsx",
+      "sha256": "453199ea579631c9bec5ade948ad5166c6ac55b3bf675fc5b829b9a45648e109"
+    },
+    {
+      "file": "src/components/temperature/TemperatureInputField.tsx",
+      "sha256": "ab571833c438bf2d3e328df0e78d4fa77db7a6fae5f83538726bdd8dfbd2bf58"
+    },
+    {
+      "file": "tests/freezer-negative-validation.test.ts",
+      "sha256": "bd6da8e6e9a92b6e1f38ab8c55ade6ba40eef94f9f6bd362a25d55dd4d68cf3e"
+    },
+    {
+      "file": "tests/temperature-input.test.tsx",
+      "sha256": "950a465c2897e3c6b6d2f7849fea010a00a0aa9f60b478cdae3fec231bad13e6"
+    },
+    {
+      "file": "tests/temperature-save-api.test.ts",
+      "sha256": "a622c8e295c11c94aa2fdf460cc299ab4728a4e0fadc9bcc4f3d387e912c39ab"
+    },
+    {
+      "file": "tests/temperature-workflow.test.ts",
+      "sha256": "b3f70406386aa582ecfc17676860bd090832c73fe2c7bb2b1a816905fd66d658"
+    },
+    {
+      "file": "tests/visual/measurement-save.mjs",
+      "sha256": "a352c08f9e12d89d2c542a536cd27ed7e157e8527f00e17ecea7019215aaad18"
+    }
+  ]
+}

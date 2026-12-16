@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import { LoaderCircle } from "lucide-react";
 export function GoogleButton({
@@ -9,10 +9,13 @@ export function GoogleButton({
   register?: boolean;
   configured: boolean;
 }) {
+  const inFlight = useRef(false);
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   useEffect(() => {
-    const restored = () => {
+    const restored = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      inFlight.current = false;
       setBusy(false);
       setError("");
     };
@@ -39,10 +42,13 @@ export function GoogleButton({
         </p>
       )}
       <button
+        type="button"
         className="google-auth-button"
         disabled={busy || !configured}
         aria-busy={busy}
         onClick={async () => {
+          if (!configured || inFlight.current) return;
+          inFlight.current = true;
           setBusy(true);
           setError("");
           try {
@@ -50,6 +56,7 @@ export function GoogleButton({
               callbackUrl: register ? "/register/complete" : "/auth/continue",
             });
           } catch {
+            inFlight.current = false;
             setBusy(false);
             setError("Autentikasi belum tersedia. Silakan coba lagi.");
           }

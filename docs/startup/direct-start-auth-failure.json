@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-03T07:28:32.185Z",
+  "scenario": "direct next start with invalid AUTH_SECRET fails closed through instrumentation",
+  "httpStatus": 500,
+  "connectionRejected": false,
+  "criticalReported": true,
+  "fieldReported": true,
+  "pass": true
+}

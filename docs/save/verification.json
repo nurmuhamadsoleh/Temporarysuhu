@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-03T21:54:24.734Z",
+  "node": "v22.22.3",
+  "next": "16.4.3",
+  "checks": {
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "lint": {
+      "command": "npm run lint (via npm CLI)",
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "unitAndRegression": {
+      "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=2",
+      "exitCode": 0,
+      "files": 43,
+      "tests": 310
+    },
+    "finalComponentRegression": {
+      "files": 3,
+      "tests": 17,
+      "exitCode": 0
+    },
+    "productionBuild": {
+      "command": "node node_modules/next/dist/bin/next build --webpack",
+      "exitCode": 0
+    },
+    "browser": {
+      "passed": true,
+      "kinds": [
+        "chiller",
+        "freezer"
+      ],
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844
+        },
+        {
+          "width": 375,
+          "height": 812
+        }
+      ],
+      "mode": "real MeasurementForm in isolated browser fixture; API responses mocked; no Google Sheets writes",
+      "styles": "isolated fixture styles; not a full production layout comparison"
+    },
+    "localRuntime": {
+      "passed": true,
+      "routeChecks": 13,
+      "mode": "isolated local production startup; fixture OAuth config, no real login, no Sheets or signature writes"
+    }
+  },
+  "production": {
+    "publicReadProbe": "production-read-probe.json",
+    "deployedByThisTask": false,
+    "authenticatedSaveTested": false,
+    "hostingerConfigurationAccess": false,
+    "storagePersistenceVerified": false,
+    "serviceAccountEditorVerified": false
+  },
+  "changes": {
+    "schemaMigration": false,
+    "productionDataWritten": false,
+    "dependenciesChanged": false,
+    "authenticationBypass": false,
+    "cspWeakened": false
+  },
+  "files": [
+    {
+      "path": "src/lib/client/api.ts",
+      "sha256": "9e658a4d1efa4dcdfe6fc8178f333d25ad744d1ed02019272d259c214cfc7a04"
+    },
+    {
+      "path": "src/lib/client/canvas.ts",
+      "sha256": "c76bc681ad4eca23c6d048856f2fc59d1be94db4e723a85c00d98b0e0f038308"
+    },
+    {
+      "path": "src/lib/validation.ts",
+      "sha256": "9158c17136e13fa1f5cc16332657abd7103abafd7a1ba3b8494e3c3cb558afa0"
+    },
+    {
+      "path": "src/lib/server/save-diagnostics.ts",
+      "sha256": "a962e17d8723d46b1ceb7dd62678929db8cd94bc9434c511fa0730bd386b583e"
+    },
+    {
+      "path": "src/lib/server/signature-persistence.ts",
+      "sha256": "cd204c79b6d6051ec5aca8b4fcd9331a2bccd8c3fafd9f275e138f50afc67c9e"
+    },
+    {
+      "path": "src/lib/server/signature-integrity.ts",
+      "sha256": "f3c2230d9a8db51e1f9e0ef514a76a7ed5004e867a7d880727aeda71f0b2fc78"
+    },
+    {
+      "path": "src/lib/server/errors.ts",
+      "sha256": "e0dd690fedd6b4bc64e7b63041c2b556104723a370ae9c009f4bed47d72a230b"
+    },
+    {
+      "path": "src/lib/server/sheets.ts",
+      "sha256": "22866685408408e1c29a596e943785626c98560b34993a815fd912209449be83"
+    },
+    {
+      "path": "src/lib/domain.ts",
+      "sha256": "a3ffcd2c341b04addb77c6dde1ad088f44321f9ba6342fc1e280ebea75715d3c"
+    },
+    {
+      "path": "src/lib/temperature-policy.ts",
+      "sha256": "f467faa0bdf1aaa477ebdfe3baa9b617e878b991a57a744523e3835a1a30e8e6"
+    },
+    {
+      "path": "src/components/ui.tsx",
+      "sha256": "be50713d493a9d70d564f15526f35539d692d951fe1602129bbc0f75bc0a5d4f"
+    },
+    {
+      "path": "src/components/temperature/MeasurementForm.tsx",
+      "sha256": "51059702d20111181d90706351dbe0704c5e20d7d947936da78f6319309e21e0"
+    },
+    {
+      "path": "src/components/signature/SignaturePad.tsx",
+      "sha256": "a05c0b7e78b55aba5dd3ca7c93992000949be1a8c59d090e3ee58cafae0760e2"
+    },
+    {
+      "path": "src/components/reports/Reports.tsx",
+      "sha256": "38c3942ba42ecbd19eb3268e002089fbe4060bf871a1e42622b4c50be0179cb1"
+    },
+    {
+      "path": "src/components/reports/ControlReports.tsx",
+      "sha256": "08fd9a7bedf12428f687c7c27174cd4d62b4c63c55224aa79ea395ec86ffd18e"
+    },
+    {
+      "path": "src/app/api/signatures/route.ts",
+      "sha256": "2a088cce09a5ba551c5326bf165d5af8af5b4462624187c81891c3a14fcf8da8"
+    },
+    {
+      "path": "src/app/api/temperatures/[kind]/route.ts",
+      "sha256": "b63e4bc0b9f23b9dcd75bff2c0f0b487038c72d4635c4dcb882fdc38c8590425"
+    },
+    {
+      "path": "src/app/api/temperatures/[kind]/[id]/route.ts",
+      "sha256": "8b0bdfc44979fc6e06066fb4e1a6526ae90cc1ffee2d46cc7123200b83ca41c0"
+    },
+    {
+      "path": "tests/client-api.test.ts",
+      "sha256": "7ccc4ba898b5f8669ef4187bef95978d89b4a30cd29d9843ef409e29be359ad4"
+    },
+    {
+      "path": "tests/signatures.test.ts",
+      "sha256": "4f9b5bb973eb298d23d6862e514172dcd45400c839be5f3a6cd6997bfb90c1e6"
+    },
+    {
+      "path": "tests/signature-integrity.test.ts",
+      "sha256": "fecdcfb4fb46e3a3446c253f1aeeee7d36a1d376a087a20cf5eca0f0aaffc4bd"
+    },
+    {
+      "path": "tests/temperature-save-api.test.ts",
+      "sha256": "428733010ebd4ab724ddcb7417d7f94ca052561e081525997664b2df4aa0c1d2"
+    },
+    {
+      "path": "tests/sheets.test.ts",
+      "sha256": "931eb053ca80af784b97a6d4ac8afb369393ccd1d3cca3d04eb561b9f568eda4"
+    },
+    {
+      "path": "tests/temperature-workflow.test.ts",
+      "sha256": "dd197d3549e409b0c282153174293b021bfde957aefd1e227f9523a08cd5b258"
+    },
+    {
+      "path": "tests/visual/measurement-save.mjs",
+      "sha256": "cd08c5faae0c4ca65cc30acc508b0fcfbc2dd627a40267d9eb5fb39d31c96f20"
+    }
+  ]
+}

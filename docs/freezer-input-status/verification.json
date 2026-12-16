@@ -1,0 +1,65 @@
+{
+  "at": "2026-11-06T09:01:55.0603390Z",
+  "typecheck": {
+    "exitCode": 0
+  },
+  "lint": {
+    "exitCode": 0
+  },
+  "tests": {
+    "exitCode": 0,
+    "files": 48,
+    "passed": 397
+  },
+  "build": {
+    "exitCode": 0,
+    "nextVersion": "16.4.3",
+    "command": "next build --webpack"
+  },
+  "browser": {
+    "evidence": "browser-results.json",
+    "productionCss": true,
+    "passed": true,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1280
+    ]
+  },
+  "localProductionStartup": {
+    "evidence": "local-runtime.json",
+    "passed": true,
+    "guestRouteChecks": 15
+  },
+  "productionDeploymentVerified": false,
+  "liveGoogleSheetsWrites": false,
+  "databaseMigration": "none",
+  "historicalDataChanges": "none",
+  "files": [
+    {
+      "file": "src/lib/temperature-policy.ts",
+      "sha256": "c88799150628eb5ab63bb7a37f0f7981d7bbdbcad13be7f6de05d63299d64df1"
+    },
+    {
+      "file": "src/components/temperature/TemperatureInputField.tsx",
+      "sha256": "69cecc444f8404254e91ab508687450692c2df863ce42e81fb2ca7f069442e10"
+    },
+    {
+      "file": "src/components/temperature/DynamicTemperatureForm.tsx",
+      "sha256": "5a57f5acb1ae53112300ab44c5273b6ae81bc714c1b97d14d057b24c374a2ab8"
+    },
+    {
+      "file": "tests/temperature-input.test.tsx",
+      "sha256": "1d471faa3af3545afb1dd4d11991abfc62b88b6d4f9a9ad5f910ee2849c74160"
+    },
+    {
+      "file": "tests/freezer-policy.test.tsx",
+      "sha256": "dfdd4e15ae74dc90027015fba610fbda3946fa333afeb97f6bf727199282f133"
+    },
+    {
+      "file": "tests/visual/measurement-save.mjs",
+      "sha256": "6784cb9e1461ec37266e6c269a01904ea72a0adc94b3e365b0e693a9fcfcb3e7"
+    }
+  ]
+}

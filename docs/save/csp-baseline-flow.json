@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-03T21:07:32.727Z",
+  "phase": "csp-baseline",
+  "mode": "isolated local production build, TEST ONLY TLS and OAuth fixture client, no real Google approval or database writes",
+  "requests": [],
+  "runtimeErrorCount": 0,
+  "cspViolationCount": 0,
+  "oauth": null,
+  "canvasProbe": {
+    "fetchError": "TypeError",
+    "violations": [
+      {
+        "directive": "connect-src",
+        "scheme": "data"
+      }
+    ],
+    "nativeBlobWorks": true
+  },
+  "sanitizedServerEvents": [],
+  "pass": true
+}

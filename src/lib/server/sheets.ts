@@ -9,7 +9,8 @@ import {
   type Measurement,
   type MeasurementInput,
   type Sop,
-  normalize,
+  normalizeTemperatureValue,
+  temperatureValueSchema,
 } from "@/lib/domain";
 import {
   DEFAULT_TEMPERATURE_POLICY,
@@ -481,14 +482,14 @@ export function decode(
   r: (string | number | boolean)[],
 ): Measurement {
   const n = LEGACY_DEVICE_COUNTS[kind];
-  const values = r.slice(3, 3 + n).map((v) => {
+  const values = r.slice(3, 3 + n).map((v, index) => {
     if (v === "" || v === null || v === undefined) return null;
     if (typeof v !== "number" || !Number.isFinite(v))
       throw new AppError(
         409,
         "Sel suhu bukan NUMBER. Periksa format dan locale spreadsheet.",
       );
-    return normalize(v);
+    return normalizeTemperatureValue(kind, v, index + 1);
   });
   return {
     id: String(r[0]),
@@ -590,19 +591,15 @@ export async function getRecords(kind: Kind) {
                 "Versi pembacaan perangkat belum konsisten.",
               );
             const value = p[5] === "" ? null : p[5];
-            if (
-              value !== null &&
-              (typeof value !== "number" ||
-                !Number.isFinite(value) ||
-                Math.abs(value * 10 - Math.round(value * 10)) > 1e-7 ||
-                value < config[kind].min ||
-                value > config[kind].max)
-            )
+            const parsed = temperatureValueSchema(kind, ref.number)
+              .nullable()
+              .safeParse(value);
+            if (!parsed.success)
               throw new AppError(
                 409,
-                "Sel suhu perangkat bukan NUMBER dengan presisi yang sesuai.",
+                "Sel suhu perangkat bukan NUMBER dengan aturan yang sesuai.",
               );
-            r.values.push(value === null ? null : normalize(value as number));
+            r.values.push(parsed.data);
             const d = deviceInputSchema.parse({
               missingReason: String(p[7] || ""),
               correctiveAction: String(p[8] || ""),
@@ -918,7 +915,15 @@ export async function createTemperatureRecord(
     createdAt: now,
     updatedAt: now,
     version: now,
-    values: input.values.map((v) => (v === null ? null : normalize(v))),
+    values: input.values.map((v, index) =>
+      v === null
+        ? null
+        : normalizeTemperatureValue(
+            kind,
+            v,
+            input.deviceRefs?.[index]?.number ?? index + 1,
+          ),
+    ),
     deviceStates,
     policy,
     policyVersion: policy.version,
@@ -979,7 +984,15 @@ export async function updateTemperatureRecord(
   const next = {
     ...old,
     ...input,
-    values: input.values.map((v) => (v === null ? null : normalize(v))),
+    values: input.values.map((v, index) =>
+      v === null
+        ? null
+        : normalizeTemperatureValue(
+            kind,
+            v,
+            input.deviceRefs?.[index]?.number ?? index + 1,
+          ),
+    ),
     updatedAt: new Date(
       Math.max(Date.now(), Date.parse(old.updatedAt) + 1),
     ).toISOString(),

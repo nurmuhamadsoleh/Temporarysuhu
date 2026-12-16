@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-03",
+  "localNode": "22.22.3",
+  "reportedHostingerNode": "22.23.4",
+  "next": "16.4.3",
+  "nextAuth": "4.24.15",
+  "typecheckExitCode": 0,
+  "lintExitCode": 0,
+  "testExitCode": 0,
+  "testFilesPassed": 37,
+  "testsPassed": 252,
+  "webpackProductionBuildExitCode": 0,
+  "productionStartupScenariosPassed": 5,
+  "googleCallbackUrlVerified": true,
+  "realGoogleOAuthVerified": false,
+  "hostingerDeploymentPerformed": false,
+  "publicProductionVerified": false,
+  "publicProbeErrorCode": "ENOTFOUND",
+  "googleSheetsOrHistoricalDataModified": false,
+  "dependenciesChanged": false
+}

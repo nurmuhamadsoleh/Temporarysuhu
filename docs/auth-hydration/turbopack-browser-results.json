@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-10T09:43:48.483Z",
+  "mode": "existing local Next.js Turbopack server, read-only, clean normal profile and incognito; no credentials submitted or database writes",
+  "cases": [
+    {
+      "mode": "normal-clean-profile",
+      "loginRegisterReload": true,
+      "noHydrationErrors": true,
+      "noInjectedAttributes": true,
+      "noConsoleOrPageErrors": true,
+      "guestProtectedRoutes": 1,
+      "sessionEmpty": true,
+      "googleProviderOnly": true
+    },
+    {
+      "mode": "incognito-clean",
+      "loginRegisterReload": true,
+      "noHydrationErrors": true,
+      "noInjectedAttributes": true,
+      "noConsoleOrPageErrors": true,
+      "guestProtectedRoutes": 1,
+      "sessionEmpty": true,
+      "googleProviderOnly": true
+    },
+    {
+      "mode": "simulated-external-DOM-injection",
+      "serverHtmlHasInjectedAttributes": false,
+      "browserDomHasInjectedAttributes": true,
+      "hydrationWarningReproduced": true,
+      "warningCount": 1,
+      "attributesNotRemoved": true
+    }
+  ],
+  "passed": true,
+  "fixtureSecretLeaked": false
+}

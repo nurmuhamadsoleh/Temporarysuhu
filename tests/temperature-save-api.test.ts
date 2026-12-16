@@ -3,14 +3,18 @@ import { emptyDeviceInput } from "@/lib/temperature-policy";
 const m = vi.hoisted(() => ({
   actor: vi.fn(),
   create: vi.fn(),
+  update: vi.fn(),
   lock: vi.fn(),
 }));
 vi.mock("@/lib/server/auth", () => ({ requireActor: m.actor }));
 vi.mock("@/lib/server/storage", () => ({ locked: m.lock }));
 vi.mock("@/lib/server/sheets", () => ({
   createTemperatureRecord: m.create,
+  updateTemperatureRecord: m.update,
+  deleteTemperatureRecord: vi.fn(),
   getRecords: vi.fn(),
 }));
+import { PATCH } from "@/app/api/temperatures/[kind]/[id]/route";
 import { POST } from "@/app/api/temperatures/[kind]/route";
 import { AppError } from "@/lib/server/errors";
 import { FeatureUnavailable } from "@/lib/server/dependency-failure";
@@ -52,6 +56,11 @@ beforeEach(() => {
     kind,
     createdBy: who.id,
     officer: who.name,
+  }));
+  m.update.mockImplementation(async (kind, id, input) => ({
+    ...input,
+    id,
+    kind,
   }));
   vi.spyOn(console, "info").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -169,5 +178,52 @@ it.each(["chiller", "freezer"])(
     expect(res.status).toBe(400);
     expect(m.create).not.toHaveBeenCalled();
     expect(JSON.stringify(await res.json())).toContain("minimal satu");
+  },
+);
+
+it.each([1, 2, 3, 4, 5, 6])(
+  "checks negative-only validation for Freezer %i on both POST and PATCH",
+  async (number) => {
+    const template = request("freezer", [-18.5, -18.5, -18.5, -18.5]);
+    const original = await template.json();
+    for (const method of ["POST", "PATCH"] as const)
+      for (const value of [-1, -18.5, -22, -66, -70, 0, 5, 22, "abc"]) {
+        m.create.mockClear();
+        m.update.mockClear();
+        const values: unknown[] = Array.from({ length: 6 }, () => -18.5);
+        values[number - 1] = value;
+        const payload = {
+          ...original,
+          values,
+          devices: values.map(emptyDeviceInput),
+          deviceRefs: values.map((_, i) => ({
+            id: "default-freezer-" + (i + 1),
+            number: i + 1,
+          })),
+        };
+        const req = new Request(
+          template.url + (method === "PATCH" ? "/fixture-record" : ""),
+          { method, headers: template.headers, body: JSON.stringify(payload) },
+        );
+        const res =
+          method === "POST"
+            ? await POST(req, { params: Promise.resolve({ kind: "freezer" }) })
+            : await PATCH(req, {
+                params: Promise.resolve({
+                  kind: "freezer",
+                  id: "fixture-record",
+                }),
+              });
+        const valid = typeof value === "number" && value < 0;
+        expect(res.status).toBe(valid ? (method === "POST" ? 201 : 200) : 400);
+        const fn = method === "POST" ? m.create : m.update;
+        if (valid) expect(fn).toHaveBeenCalledOnce();
+        else {
+          expect(fn).not.toHaveBeenCalled();
+          expect((await res.json()).message).toContain(
+            "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
+          );
+        }
+      }
   },
 );

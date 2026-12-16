@@ -1,0 +1,100 @@
+{
+  "at": "2026-11-03T22:45:17.233Z",
+  "mode": "isolated local production startup; fixture OAuth config, no real login, no Sheets or signature writes",
+  "routes": [
+    {
+      "route": "/login",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/api/health",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/api/auth/session",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "route": "/dashboard",
+      "status": 307,
+      "expected": 307,
+      "pass": true
+    },
+    {
+      "route": "/suhu-chiller",
+      "status": 307,
+      "expected": 307,
+      "pass": true
+    },
+    {
+      "route": "/suhu-freezer",
+      "status": 307,
+      "expected": 307,
+      "pass": true
+    },
+    {
+      "route": "/laporan",
+      "status": 307,
+      "expected": 307,
+      "pass": true
+    },
+    {
+      "route": "/dashboard/users",
+      "status": 307,
+      "expected": 307,
+      "pass": true
+    },
+    {
+      "route": "/api/health/ready",
+      "status": 401,
+      "expected": 401,
+      "pass": true
+    },
+    {
+      "route": "/api/signatures",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "correlationPresent": true,
+      "reason": "SESSION_EXPIRED"
+    },
+    {
+      "route": "/api/temperatures/chiller",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "correlationPresent": true,
+      "reason": "SESSION_EXPIRED"
+    },
+    {
+      "route": "/api/temperatures/freezer",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "correlationPresent": true,
+      "reason": "SESSION_EXPIRED"
+    }
+  ],
+  "googleProviderPresent": true,
+  "legacyProviderAbsent": true,
+  "canonicalCallback": true,
+  "startupReady": true,
+  "authConfigError": false,
+  "fixtureSecretLeaked": false,
+  "pass": true
+}

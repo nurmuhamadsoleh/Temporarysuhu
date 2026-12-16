@@ -1,0 +1,71 @@
+{
+  "at": "2026-11-03T08:28:49.267Z",
+  "environment": "local Node 22.22.3 / Windows / standard production build",
+  "scenarios": [
+    {
+      "legacyInput": "absent",
+      "loginStatus": 200,
+      "providerIds": [
+        "google"
+      ],
+      "googleCallbackCorrect": true,
+      "legacyLinkShown": false,
+      "dashboardStatus": 307,
+      "apiStatus": 401,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true
+    },
+    {
+      "legacyInput": "",
+      "loginStatus": 200,
+      "providerIds": [
+        "google"
+      ],
+      "googleCallbackCorrect": true,
+      "legacyLinkShown": false,
+      "dashboardStatus": 307,
+      "apiStatus": 401,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true
+    },
+    {
+      "legacyInput": "FALSE",
+      "loginStatus": 200,
+      "providerIds": [
+        "google"
+      ],
+      "googleCallbackCorrect": true,
+      "legacyLinkShown": false,
+      "dashboardStatus": 307,
+      "apiStatus": 401,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true
+    },
+    {
+      "legacyInput": "true",
+      "loginStatus": 200,
+      "providerIds": [
+        "google",
+        "credentials"
+      ],
+      "googleCallbackCorrect": true,
+      "legacyLinkShown": true,
+      "dashboardStatus": 307,
+      "apiStatus": 401,
+      "startupReady": true,
+      "authConfigError": false,
+      "pass": true
+    },
+    {
+      "legacyInput": " invalid ",
+      "exitCode": 1,
+      "criticalReported": true,
+      "fieldReported": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

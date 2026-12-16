@@ -48,8 +48,8 @@ it.each([
 it.each([
   ["14.1", "chiller"],
   ["-2.1", "chiller"],
-  ["-22.1", "freezer"],
-  ["-5.9", "freezer"],
+  ["0", "freezer"],
+  ["5", "freezer"],
 ] as const)("enforces %s range", (text, kind) =>
   expect(parseTemperatureText(text, kind).valid).toBe(false),
 );

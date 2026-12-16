@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-03T07:19:15.322Z",
+  "origin": "https://temperatursuhu.bogarasatama.com",
+  "checks": [
+    {
+      "route": "/api/health",
+      "errorCode": "ENOTFOUND",
+      "verified": false
+    },
+    {
+      "route": "/login",
+      "errorCode": "ENOTFOUND",
+      "verified": false
+    }
+  ]
+}
