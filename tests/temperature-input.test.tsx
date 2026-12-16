@@ -48,7 +48,6 @@ it.each([
 it.each([
   ["14.1", "chiller"],
   ["-2.1", "chiller"],
-  ["0", "freezer"],
   ["5", "freezer"],
 ] as const)("enforces %s range", (text, kind) =>
   expect(parseTemperatureText(text, kind).valid).toBe(false),
@@ -120,15 +119,15 @@ it.each([
   ],
   [
     "-20",
-    "LOW_TEMPERATURE",
-    "#2563EB",
-    "Suhu Freezer berada di bawah batas normal yang ditetapkan.",
+    "NORMAL",
+    "#16A34A",
+    "Suhu Freezer berada dalam rentang normal (-20°C sampai -18°C).",
   ],
   [
     "-18.1",
-    "LOW_TEMPERATURE",
-    "#2563EB",
-    "Suhu Freezer berada di bawah batas normal yang ditetapkan.",
+    "NORMAL",
+    "#16A34A",
+    "Suhu Freezer berada dalam rentang normal (-20°C sampai -18°C).",
   ],
   [
     "-18",

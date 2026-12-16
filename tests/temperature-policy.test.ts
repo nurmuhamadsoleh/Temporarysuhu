@@ -24,7 +24,7 @@ describe("Shared temperature policy", () => {
     ));
   it("never borrows Chiller SOP for Freezer", () => {
     expect(
-      getTemperatureStatus("freezer", -18.5, { ...policy, freezer: null }).code,
+      getTemperatureStatus("freezer", -21, { ...policy, freezer: null }).code,
     ).toBe("UNKNOWN_SOP");
     expect(getTemperatureStatus("freezer", null, policy).code).toBe("UNFILLED");
     const freezer = {

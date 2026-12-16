@@ -33,8 +33,10 @@ export const policyBoundsSchema = z
   .strict();
 export type PolicyBounds = z.infer<typeof policyBoundsSchema>;
 export type TemperaturePolicy = PolicyBounds & { version: string };
+export const FREEZER_NORMAL_BAND = { min: -20, max: -18 } as const;
+export const FREEZER_NORMAL_BAND_VERSION = "freezer-normal-v2-";
 export const DEFAULT_TEMPERATURE_POLICY: TemperaturePolicy = {
-  version: "chiller-v1-freezer-brt-v1",
+  version: FREEZER_NORMAL_BAND_VERSION + "default",
   chiller: { min: 0, max: 4, warningMax: 5 },
   freezer: {
     min: FREEZER_TEMPERATURE_POLICY.normalMin,
@@ -109,23 +111,58 @@ export function getTemperatureStatus(
   temperature: number | null,
   temperaturePolicy: TemperaturePolicy,
 ) {
+  return classifyTemperature(type, temperature, temperaturePolicy, true);
+}
+
+export function getSnapshotTemperatureStatus(
+  type: Kind,
+  temperature: number | null,
+  policy: TemperaturePolicy,
+) {
+  return classifyTemperature(
+    type,
+    temperature,
+    policy,
+    policy.version.startsWith(FREEZER_NORMAL_BAND_VERSION),
+  );
+}
+
+function classifyTemperature(
+  type: Kind,
+  temperature: number | null,
+  temperaturePolicy: TemperaturePolicy,
+  applyFreezerNormalBand: boolean,
+) {
   const p = temperaturePolicy[type];
-  let code: TemperatureStatusCode;
   const n = temperature === null ? null : Math.round(temperature * 10);
+  const guaranteedNormal =
+    applyFreezerNormalBand &&
+    type === "freezer" &&
+    temperature !== null &&
+    temperature >= FREEZER_NORMAL_BAND.min &&
+    temperature <= FREEZER_NORMAL_BAND.max;
+
+  let code: TemperatureStatusCode;
   if (n === null) code = "UNFILLED";
+  else if (guaranteedNormal) code = "NORMAL";
   else if (!p) code = "UNKNOWN_SOP";
   else if (n < Math.round(p.min * 10)) code = "LOW_TEMPERATURE";
   else if (n <= Math.round(p.max * 10)) code = "NORMAL";
   else if (p.warningMax !== null && n <= Math.round(p.warningMax * 10))
     code = "WARNING";
   else code = "HIGH_TEMPERATURE";
+
+  const normalRange =
+    guaranteedNormal && (!p || temperature < p.min || temperature > p.max)
+      ? FREEZER_NORMAL_BAND
+      : p;
   return {
     code,
     ...statusPalette[code],
     description:
       type === "freezer" && code !== "UNKNOWN_SOP"
-        ? code === "NORMAL" && p
-          ? `Suhu Freezer berada dalam rentang normal (${policyRangeFormat.format(p.min)}°C sampai ${policyRangeFormat.format(p.max)}°C).`
+        ? code === "NORMAL" && normalRange
+          ? `Suhu Freezer berada dalam rentang normal (${policyRangeFormat.format(normalRange.min)}°C sampai ${policyRangeFormat.format(normalRange.max)}°C).`
           : freezerDescriptions[code]
         : statusPalette[code].description,
   };
@@ -231,7 +268,7 @@ export function getRecordedTemperatureStatus(
   const stored = record.deviceStates?.[index]?.temperatureStatus;
   if (stored) return stored;
   if (record.policy)
-    return getTemperatureStatus(
+    return getSnapshotTemperatureStatus(
       record.kind,
       record.values[index],
       record.policy,

@@ -1,40 +1,34 @@
 import type { Kind } from "./domain";
-import {
-  temperatureValueSchema,
-  normalize,
-  isNegativeFreezerField,
-  FREEZER_NEGATIVE_ERROR,
-} from "./domain";
+import { temperatureValueSchema, FREEZER_INPUT_ERROR } from "./domain";
 export type TemperatureTextResult =
   { valid: true; value: number | null } | { valid: false; message: string };
 /** Preserve the edit string. Incomplete '-'/'3,' is never a measurement. */
 export function parseTemperatureText(
   text: string,
   kind: Kind,
-  deviceNumber = 1,
 ): TemperatureTextResult {
   const raw = text.trim();
   if (raw === "") return { valid: true, value: null };
-  const negativeOnly = isNegativeFreezerField(kind, deviceNumber);
-  const numeric = negativeOnly
+  const freezer = kind === "freezer";
+  const numeric = freezer
     ? /^-?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:[eE][+-]?\d+)?$/
     : /^-?\d+(?:[.,]\d)?$/;
   if (!numeric.test(raw))
     return {
       valid: false,
-      message: negativeOnly
-        ? FREEZER_NEGATIVE_ERROR
+      message: freezer
+        ? FREEZER_INPUT_ERROR
         : "Gunakan angka dengan maksimal satu desimal (koma atau titik).",
     };
-  const value = Number(raw.replace(",", "."));
-  if (!temperatureValueSchema(kind, deviceNumber).safeParse(value).success)
+  const result = temperatureValueSchema(kind).safeParse(
+    Number(raw.replace(",", ".")),
+  );
+  if (!result.success)
     return {
       valid: false,
-      message: negativeOnly
-        ? FREEZER_NEGATIVE_ERROR
-        : kind === "chiller"
-          ? "Suhu Chiller harus -2°C sampai 14°C."
-          : "Suhu Freezer harus -22°C sampai -6°C.",
+      message: freezer
+        ? FREEZER_INPUT_ERROR
+        : "Suhu Chiller harus -2°C sampai 14°C.",
     };
-  return { valid: true, value: negativeOnly ? value : normalize(value) };
+  return { valid: true, value: result.data };
 }

@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
-import { measurementSchema, FREEZER_NEGATIVE_ERROR } from "@/lib/domain";
+import { measurementSchema, FREEZER_INPUT_ERROR } from "@/lib/domain";
 import { parseTemperatureText } from "@/lib/temperature-input";
-const accepted = [-1, -18.5, -22, -66, -70, -0.01, -123.456];
-const refs = Array.from({ length: 6 }, (_, i) => ({
+const accepted = [0, -1, -18.5, -22, -66, -70, -0.01, -123.456];
+const refs = Array.from({ length: 7 }, (_, i) => ({
   id: "default-freezer-" + (i + 1),
   number: i + 1,
 }));
@@ -13,20 +13,16 @@ const body = {
   deviceRefs: refs,
   values: refs.map(() => -18.5),
 };
-it.each([1, 2, 3, 4, 5, 6])(
+it.each([1, 2, 3, 4, 5, 6, 7])(
   "validates Freezer %i identically in text and server schemas",
   (number) => {
     for (const value of accepted) {
-      expect(parseTemperatureText(String(value), "freezer", number)).toEqual({
+      expect(parseTemperatureText(String(value), "freezer")).toEqual({
         valid: true,
         value,
       });
       expect(
-        parseTemperatureText(
-          String(value).replace(".", ","),
-          "freezer",
-          number,
-        ),
+        parseTemperatureText(String(value).replace(".", ","), "freezer"),
       ).toEqual({ valid: true, value });
       const values = [...body.values];
       values[number - 1] = value;
@@ -37,8 +33,6 @@ it.each([1, 2, 3, 4, 5, 6])(
       ).toBe(value);
     }
     for (const value of [
-      0,
-      -0,
       5,
       22,
       "abc",
@@ -59,26 +53,16 @@ it.each([1, 2, 3, 4, 5, 6])(
         expect(result.error.issues).toContainEqual(
           expect.objectContaining({
             path: ["values", number - 1],
-            message: FREEZER_NEGATIVE_ERROR,
+            message: FREEZER_INPUT_ERROR,
           }),
         );
     }
-    for (const text of [
-      "0",
-      "-0",
-      "5",
-      "22",
-      "abc",
-      "Infinity",
-      "NaN",
-      "-",
-      "-15,",
-    ])
-      expect(parseTemperatureText(text, "freezer", number)).toEqual({
+    for (const text of ["5", "22", "abc", "Infinity", "NaN", "-", "-15,"])
+      expect(parseTemperatureText(text, "freezer")).toEqual({
         valid: false,
-        message: FREEZER_NEGATIVE_ERROR,
+        message: FREEZER_INPUT_ERROR,
       });
-    expect(parseTemperatureText("", "freezer", number)).toEqual({
+    expect(parseTemperatureText("", "freezer")).toEqual({
       valid: true,
       value: null,
     });
@@ -91,39 +75,18 @@ it.each([1, 2, 3, 4, 5, 6])(
     ).toBeNull();
   },
 );
-it("uses device number rather than array position and preserves Chiller and Freezer 7 rules", () => {
-  for (const value of [-70, -1, -0.01, 0]) {
-    expect(parseTemperatureText(String(value), "freezer", 7).valid).toBe(false);
-    expect(
-      measurementSchema("freezer").safeParse({
-        ...body,
-        deviceRefs: [{ id: "seventh-device", number: 7 }],
-        values: [value],
-      }).success,
-    ).toBe(false);
-  }
-  expect(
-    measurementSchema("freezer").parse({
-      ...body,
-      deviceRefs: [{ id: "sixth-device", number: 6 }],
-      values: [-70],
-    }).values,
-  ).toEqual([-70]);
-  expect(parseTemperatureText("-18.5", "freezer", 7)).toEqual({
-    valid: true,
-    value: -18.5,
-  });
-  expect(parseTemperatureText("0", "chiller", 1)).toEqual({
+it("preserves Chiller input rules", () => {
+  expect(parseTemperatureText("0", "chiller")).toEqual({
     valid: true,
     value: 0,
   });
-  expect(parseTemperatureText("-70", "chiller", 1).valid).toBe(false);
-  expect(parseTemperatureText("14.1", "chiller", 1).valid).toBe(false);
+  expect(parseTemperatureText("-70", "chiller").valid).toBe(false);
+  expect(parseTemperatureText("14.1", "chiller").valid).toBe(false);
 });
 
 it("uses the exact requested error text", () => {
-  expect(FREEZER_NEGATIVE_ERROR).toBe(
-    "Suhu freezer harus berupa angka di bawah 0 \u00b0C.",
+  expect(FREEZER_INPUT_ERROR).toBe(
+    "Suhu freezer maksimal 0°C. Masukkan 0 atau angka negatif.",
   );
 });
 
@@ -134,10 +97,9 @@ it("accepts finite negative decimal notation without introducing a magnitude bou
     ["-1e21", -1e21],
     ["-5e-7", -5e-7],
   ] as const)
-    expect(parseTemperatureText(text, "freezer", 6)).toEqual({
+    expect(parseTemperatureText(text, "freezer")).toEqual({
       valid: true,
       value,
     });
-  expect(parseTemperatureText("-1e309", "freezer", 6).valid).toBe(false);
-  expect(parseTemperatureText("-1e21", "freezer", 7).valid).toBe(false);
+  expect(parseTemperatureText("-1e309", "freezer").valid).toBe(false);
 });

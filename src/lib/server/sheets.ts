@@ -14,6 +14,8 @@ import {
 } from "@/lib/domain";
 import {
   DEFAULT_TEMPERATURE_POLICY,
+  FREEZER_NORMAL_BAND_VERSION,
+  getSnapshotTemperatureStatus,
   policyBoundsSchema,
   getTemperatureStatus,
   countRecordedStatuses,
@@ -389,6 +391,18 @@ export function audit(
   ]);
 }
 export async function getTemperaturePolicy(): Promise<TemperaturePolicy> {
+  const policy = await getConfiguredTemperaturePolicy();
+  // Snapshots created before this change keep their original classifications.
+  if (policy.version.startsWith(FREEZER_NORMAL_BAND_VERSION)) return policy;
+  return {
+    ...policy,
+    version:
+      FREEZER_NORMAL_BAND_VERSION +
+      createHash("sha256").update(policy.version).digest("hex").slice(0, 16),
+  };
+}
+
+async function getConfiguredTemperaturePolicy(): Promise<TemperaturePolicy> {
   const data = await rows("APP_CONFIG"),
     configured = data.find((r) => r[0] === "TEMPERATURE_POLICY");
   if (configured) {
@@ -457,7 +471,7 @@ export async function saveTemperaturePolicy(
     bounds: next,
     defaultsVersion: DEFAULT_TEMPERATURE_POLICY.version,
     freezerPolicyExplicit: true,
-    version: crypto.randomUUID(),
+    version: FREEZER_NORMAL_BAND_VERSION + crypto.randomUUID(),
     updatedAt: new Date().toISOString(),
     updatedBy: actor.id,
   };
@@ -482,14 +496,14 @@ export function decode(
   r: (string | number | boolean)[],
 ): Measurement {
   const n = LEGACY_DEVICE_COUNTS[kind];
-  const values = r.slice(3, 3 + n).map((v, index) => {
+  const values = r.slice(3, 3 + n).map((v) => {
     if (v === "" || v === null || v === undefined) return null;
     if (typeof v !== "number" || !Number.isFinite(v))
       throw new AppError(
         409,
         "Sel suhu bukan NUMBER. Periksa format dan locale spreadsheet.",
       );
-    return normalizeTemperatureValue(kind, v, index + 1);
+    return normalizeTemperatureValue(kind, v);
   });
   return {
     id: String(r[0]),
@@ -591,7 +605,7 @@ export async function getRecords(kind: Kind) {
                 "Versi pembacaan perangkat belum konsisten.",
               );
             const value = p[5] === "" ? null : p[5];
-            const parsed = temperatureValueSchema(kind, ref.number)
+            const parsed = temperatureValueSchema(kind)
               .nullable()
               .safeParse(value);
             if (!parsed.success)
@@ -637,7 +651,7 @@ export async function getRecords(kind: Kind) {
               d.deviceNumber !== (r.deviceRefs?.[i]?.number ?? i + 1) ||
               (r.deviceRefs && d.deviceId !== r.deviceRefs[i].id) ||
               d.temperatureStatus !==
-                getTemperatureStatus(kind, r.values[i], r.policy!).code,
+                getSnapshotTemperatureStatus(kind, r.values[i], r.policy!).code,
           )
         )
           throw new AppError(
@@ -915,14 +929,8 @@ export async function createTemperatureRecord(
     createdAt: now,
     updatedAt: now,
     version: now,
-    values: input.values.map((v, index) =>
-      v === null
-        ? null
-        : normalizeTemperatureValue(
-            kind,
-            v,
-            input.deviceRefs?.[index]?.number ?? index + 1,
-          ),
+    values: input.values.map((v) =>
+      v === null ? null : normalizeTemperatureValue(kind, v),
     ),
     deviceStates,
     policy,
@@ -984,14 +992,8 @@ export async function updateTemperatureRecord(
   const next = {
     ...old,
     ...input,
-    values: input.values.map((v, index) =>
-      v === null
-        ? null
-        : normalizeTemperatureValue(
-            kind,
-            v,
-            input.deviceRefs?.[index]?.number ?? index + 1,
-          ),
+    values: input.values.map((v) =>
+      v === null ? null : normalizeTemperatureValue(kind, v),
     ),
     updatedAt: new Date(
       Math.max(Date.now(), Date.parse(old.updatedAt) + 1),
